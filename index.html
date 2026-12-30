@@ -87,9 +87,7 @@
     <!-- Jenama Sekolah -->
     <div class="p-4">
       <div class="bg-navy-800 border border-white/10 rounded-xl p-4 text-center">
-        <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-accent/30 border border-white/20 flex items-center justify-center font-bold text-lg text-white">
-          SM
-        </div>
+        <img id="sidebarSchoolLogo" src="Logo SMUAK.png" alt="Logo Sekolah" class="w-14 h-14 mx-auto mb-2 object-contain" />
         <h1 id="sidebarSchoolName" class="text-sm font-bold leading-snug text-white">SMU(A) Khairiah Banggol Setol</h1>
         <p class="text-[11px] text-slate-400 mt-1">Sistem Pengurusan Sekolah</p>
       </div>
@@ -404,44 +402,78 @@
           </div>
 
           <!-- Borang Tetapan Admin -->
-          <div class="admin-only-block space-y-5 mt-2">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-navy-800 mb-1">Nama Institusi / Sekolah</label>
-                <input id="setSchoolName" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+          <div class="admin-only-block mt-2">
+            <div class="grid grid-cols-1 xl:grid-cols-[1fr_1.35fr_1fr] gap-4">
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold">J</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-navy-900">Sandaran JSON</h4>
+                    <p class="text-[11px] text-slate-500">Eksport JSON dan Import JSON</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 mb-4">Buat salinan data sekolah untuk keselamatan atau pindahkan data ke peranti baharu.</p>
+                <div class="space-y-2">
+                  <button onclick="exportJSON()" class="w-full px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition">Eksport JSON</button>
+                  <label class="w-full px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-medium cursor-pointer transition flex justify-center">
+                    Import JSON
+                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+                  </label>
+                  <button onclick="openCloneYearModal()" class="w-full px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition">Salin Data ke Tahun Baharu</button>
+                </div>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-navy-800 mb-1">Alamat Tetap Sekolah</label>
-                <input id="setAddress" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-navy-800 mb-1">No. Telefon Rasmi</label>
-                <input id="setPhone" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-navy-800 mb-1">E-mel Sekolah</label>
-                <input id="setEmail" type="email" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-navy-800 mb-1">Nama Pengetua (Pengesahan Cetakan)</label>
-                <input id="setPrincipal" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
-              </div>
-            </div>
 
-            <div class="flex flex-wrap gap-2.5 pt-2 border-t border-slate-100">
-              <button onclick="saveSettings()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition">
-                Simpan Maklumat Sekolah
-              </button>
-              <button onclick="openCloneYearModal()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition">
-                Salin Data ke Tahun Baharu
-              </button>
-              <button onclick="exportJSON()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition">
-                Eksport JSON
-              </button>
-              <label class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-medium cursor-pointer transition inline-flex items-center">
-                Import JSON
-                <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-              </label>
+              <div class="rounded-xl border border-slate-200 p-4">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-9 h-9 rounded-lg bg-navy-900 text-white flex items-center justify-center font-bold">S</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-navy-900">Maklumat Sekolah</h4>
+                    <p class="text-[11px] text-slate-500">Nama, alamat dan pengesahan cetakan</p>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">Nama Institusi / Sekolah</label>
+                    <input id="setSchoolName" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">Alamat Tetap Sekolah</label>
+                    <input id="setAddress" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">No. Telefon Rasmi</label>
+                    <input id="setPhone" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">E-mel Sekolah</label>
+                    <input id="setEmail" type="email" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">Nama Pengetua (Pengesahan Cetakan)</label>
+                    <input id="setPrincipal" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+                  </div>
+                  <button onclick="saveSettings()" class="w-full px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition">Simpan Maklumat Sekolah</button>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 p-4">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold">L</div>
+                  <div>
+                    <h4 class="text-sm font-bold text-navy-900">Kemaskini Logo Sekolah</h4>
+                    <p class="text-[11px] text-slate-500">PNG, JPG atau WEBP, maksimum 1 MB</p>
+                  </div>
+                </div>
+                <div class="h-28 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center mb-3 overflow-hidden">
+                  <img id="settingsLogoPreview" src="Logo SMUAK.png" alt="Pratonton Logo Sekolah" class="max-h-24 max-w-40 object-contain" />
+                </div>
+                <p class="text-xs text-slate-600 mb-3">Logo baharu akan dipaparkan pada sidebar. Logo asal boleh dipulihkan dengan butang “Set Asal”.</p>
+                <label class="w-full px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium cursor-pointer transition flex justify-center">
+                  Pilih Fail Logo
+                  <input id="logoFileInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" onchange="uploadSchoolLogo(event)" class="hidden" />
+                </label>
+                <button onclick="resetSchoolLogo()" class="w-full mt-2 px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-medium transition">Set Asal</button>
+              </div>
             </div>
           </div>
         </div>
@@ -495,7 +527,8 @@
         address: "17070 Pasir Mas, Kelantan.",
         phone: "09-7909195",
         email: "smukhairiahbs@yik.edu.my",
-        principal: "ASRI B MOHD ZAIN"
+        principal: "ASRI B MOHD ZAIN",
+        logo: "Logo SMUAK.png"
       },
       activeYear: "2027",
       years: {
@@ -632,6 +665,8 @@
 
       // Maklumat Sekolah
       document.getElementById("sidebarSchoolName").textContent = state.settings.name;
+      document.getElementById("sidebarSchoolLogo").src = state.settings.logo || "Logo SMUAK.png";
+      document.getElementById("settingsLogoPreview").src = state.settings.logo || "Logo SMUAK.png";
       document.getElementById("topbarAddress").textContent = state.settings.address;
       document.getElementById("printSchoolName").textContent = state.settings.name;
       document.getElementById("printSchoolMeta").textContent = `${state.settings.address} | Tel: ${state.settings.phone} | E-mel: ${state.settings.email}`;
@@ -994,6 +1029,38 @@
       saveState();
       renderAll();
       showToast("Maklumat sekolah berjaya disimpan.");
+    }
+
+    function uploadSchoolLogo(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+        showToast("Format logo tidak disokong. Gunakan PNG, JPG atau WEBP.", "error");
+        e.target.value = "";
+        return;
+      }
+      if (file.size > 1024 * 1024) {
+        showToast("Saiz logo melebihi 1 MB.", "error");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.settings.logo = ev.target.result;
+        saveState();
+        renderAll();
+        showToast("Logo sekolah berjaya dikemas kini.");
+      };
+      reader.onerror = () => showToast("Gagal membaca fail logo.", "error");
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function resetSchoolLogo() {
+      state.settings.logo = "Logo SMUAK.png";
+      saveState();
+      renderAll();
+      showToast("Logo asal sekolah telah dipulihkan.");
     }
 
     function openCloneYearModal() {
