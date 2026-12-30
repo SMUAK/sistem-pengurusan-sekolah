@@ -1,1 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pengurusan Sekolah — SMU(A) Khairiah Banggol Setol</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js"
+      }
+    }
+  </script>
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: {
+              950: '#060e1a',
+              900: '#0a1628',
+              800: '#0f2038',
+              700: '#162c4c',
+              600: '#1e3a63'
+            },
+            accent: {
+              DEFAULT: '#3b5998',
+              hover: '#2d4373'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
+    /* Kawalan Paparan Admin */
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+    body.is-admin .admin-only-block { display: block !important; }
+    body.is-admin .admin-only-table-cell { display: table-cell !important; }
+
+    .admin-only-block { display: none !important; }
+    .admin-only-table-cell { display: none !important; }
+
+    /* Carta Organisasi Automatik */
+    .org-connector-v {
+      width: 2px;
+      height: 20px;
+      background-color: #0f2038;
+      margin: 0 auto;
+    }
+
+    /* Gaya Cetak */
+    @media print {
+      .no-print, #sidebar, #topbar, .admin-only, .admin-only-block, .admin-only-table-cell, #modalBackdrop, #toastContainer {
+        display: none !important;
+      }
+      body { background: #ffffff !important; }
+      #mainWrapper { margin-left: 0 !important; }
+      .section-panel { display: block !important; page-break-after: always; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .print-header { display: block !important; text-align: center; margin-bottom: 16px; border-bottom: 2px solid #0a1628; padding-bottom: 10px; }
+    }
+    .print-header { display: none; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased">
+
+  <!-- OVERLAY MOBILE SIDEBAR -->
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/60 z-40 hidden lg:hidden"></div>
+
+  <!-- SIDEBAR NAVIGASI -->
+  <aside id="sidebar" class="fixed top-0 bottom-0 left-0 w-64 bg-navy-900 text-white flex flex-col z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl">
+    <!-- Jenama Sekolah -->
+    <div class="p-4">
+      <div class="bg-navy-800 border border-white/10 rounded-xl p-4 text-center">
+        <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-accent/30 border border-white/20 flex items-center justify-center font-bold text-lg text-white">
+          SM
+        </div>
+        <h1 id="sidebarSchoolName" class="text-sm font-bold leading-snug text-white">SMU(A) Khairiah Banggol Setol</h1>
+        <p class="text-[11px] text-slate-400 mt-1">Sistem Pengurusan Sekolah</p>
+      </div>
+    </div>
+
+    <!-- Menu Utama -->
+    <nav class="flex-1 px-3 space-y-1.5 overflow-y-auto">
+      <button data-tab="profil" onclick="showTab('profil', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium bg-accent text-white transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>1. Profil Sekolah</span>
+      </button>
+
+      <button data-tab="takwim" onclick="showTab('takwim', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>2. Takwim</span>
+      </button>
+
+      <button data-tab="jawatan" onclick="showTab('jawatan', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>3. Jawatan & Tugas</span>
+      </button>
+
+      <button data-tab="bertugas" onclick="showTab('bertugas', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        <span>4. Bertugas Mingguan</span>
+      </button>
+
+      <button data-tab="aktiviti" onclick="showTab('aktiviti', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>5. Aktiviti Tahunan</span>
+      </button>
+
+      <button data-tab="tetapan" onclick="showTab('tetapan', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>6. Tetapan</span>
+      </button>
+    </nav>
+
+    <!-- Status Mod -->
+    <div class="p-4 border-t border-white/10 text-center">
+      <div id="authBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="authStatusText">Mod Paparan (Awam)</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- KANDUNGAN UTAMA -->
+  <div id="mainWrapper" class="lg:ml-64 min-h-screen flex flex-col">
+    <!-- TOPBAR -->
+    <header id="topbar" class="bg-navy-900 text-white sticky top-0 z-30 px-4 lg:px-6 py-3.5 shadow-md flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-lg bg-navy-700 hover:bg-navy-600 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold tracking-wide">SISTEM PENGURUSAN SEKOLAH</h2>
+          <p id="topbarAddress" class="text-[11px] sm:text-xs text-slate-400">17070 Pasir Mas, Kelantan</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Pemilih Tahun Akademik -->
+        <div class="flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs">
+          <span class="text-slate-300">Tahun:</span>
+          <select id="yearSelect" onchange="changeYear(this.value)" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
+          </select>
+        </div>
+
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Cetak</span>
+        </button>
+
+        <button id="loginBtn" onclick="openLoginModal()" class="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition">
+          Log Masuk Admin
+        </button>
+
+        <button id="logoutBtn" onclick="logoutAdmin()" class="admin-only items-center gap-1 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+          Log Keluar
+        </button>
+      </div>
+    </header>
+
+    <!-- HEADER CETAKAN (Hanya muncul bila cetak) -->
+    <div class="print-header">
+      <h1 id="printSchoolName" class="text-xl font-bold text-navy-900">SMU(A) Khairiah Banggol Setol</h1>
+      <p id="printSchoolMeta" class="text-xs text-slate-600">17070 Pasir Mas, Kelantan | Tel: 09-7909195 | E-mel: smukhairiahbs@yik.edu.my</p>
+      <p class="text-sm font-semibold mt-1">BUKU PENGURUSAN SEKOLAH SESI <span class="yr-label">2027</span></p>
+    </div>
+
+    <!-- RUANG KERJA UTAMA -->
+    <main class="flex-1 p-4 lg:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- ===================================== -->
+      <!-- 1. PROFIL SEKOLAH                     -->
+      <!-- ===================================== -->
+      <section id="profil" class="section-panel space-y-5">
+        <!-- Kad Statistik -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="print-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Staf Akademik</div>
+            <div id="statGuru" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">24</div>
+          </div>
+          <div class="print-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Staf Sokongan</div>
+            <div id="statSokongan" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">2</div>
+          </div>
+          <div class="print-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Jumlah Pelajar</div>
+            <div id="statPelajar" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">108</div>
+          </div>
+          <div class="print-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Pelajar Tahfiz</div>
+            <div id="statTahfiz" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">80</div>
+          </div>
+        </div>
+
+        <!-- Carta Organisasi Automatik -->
+        <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">Carta Organisasi Induk (<span class="yr-label">2027</span>)</h3>
+              <p class="text-xs text-slate-500">Dijana secara automatik daripada data Menu 3: Jawatan & Tugas.</p>
+            </div>
+            <button onclick="showTab('jawatan', document.querySelector('[data-tab=jawatan]'))" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+              Sunting Jawatan
+            </button>
+          </div>
+          <div id="orgChartContainer" class="py-2"></div>
+        </div>
+
+        <!-- Senarai Guru & Opsyen -->
+        <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <h3 class="text-base font-bold text-navy-900">Senarai Guru & Opsyen (<span class="yr-label">2027</span>)</h3>
+            <button onclick="openItemModal('teachers')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+              + Tambah Guru
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-navy-800 border-b border-slate-200">
+                  <th class="px-3 py-2.5 font-semibold w-12">Bil</th>
+                  <th class="px-3 py-2.5 font-semibold">Nama & Jawatan</th>
+                  <th class="px-3 py-2.5 font-semibold">Opsyen</th>
+                  <th class="admin-only-table-cell px-3 py-2.5 font-semibold text-right w-28">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- 2. TAKWIM                             -->
+      <!-- ===================================== -->
+      <section id="takwim" class="section-panel hidden space-y-5">
+        <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">Hari Kelepasan Am & Kalendar Akademik (<span class="yr-label">2027</span>)</h3>
+              <p class="text-xs text-slate-500">Merangkumi cuti Persekutuan, Negeri Kelantan & penggal persekolahan.</p>
+            </div>
+            <button onclick="openItemModal('takwim')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+              + Tambah Tarikh
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-navy-800 border-b border-slate-200">
+                  <th class="px-3 py-2.5 font-semibold">Kategori</th>
+                  <th class="px-3 py-2.5 font-semibold">Perkara</th>
+                  <th class="px-3 py-2.5 font-semibold">Tarikh</th>
+                  <th class="admin-only-table-cell px-3 py-2.5 font-semibold text-right w-28">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="takwimTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- 3. JAWATAN & TUGAS                    -->
+      <!-- ===================================== -->
+      <section id="jawatan" class="section-panel hidden space-y-5">
+        <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">Senarai Jawatan & Tugas (<span class="yr-label">2027</span>)</h3>
+              <p class="text-xs text-slate-500">Perubahan di sini akan mengemas kini Carta Organisasi secara automatik.</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="filterRoleUnit" onchange="renderRoles()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700">
+                <option value="ALL">Semua Unit</option>
+                <option value="Induk">Induk</option>
+                <option value="PIBG">PIBG</option>
+                <option value="Pentadbiran">Pentadbiran</option>
+                <option value="Kurikulum">Kurikulum</option>
+                <option value="Tahfiz">Tahfiz</option>
+                <option value="HEM">HEM</option>
+                <option value="Ko-Kurikulum">Ko-Kurikulum</option>
+              </select>
+              <button onclick="openItemModal('roles')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+                + Tambah Jawatan
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-navy-800 border-b border-slate-200">
+                  <th class="px-3 py-2.5 font-semibold">Unit</th>
+                  <th class="px-3 py-2.5 font-semibold">Jawatan</th>
+                  <th class="px-3 py-2.5 font-semibold">Nama Guru / Pegawai</th>
+                  <th class="admin-only-table-cell px-3 py-2.5 font-semibold text-right w-28">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="roleTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- 4. BERTUGAS MINGGUAN                  -->
+      <!-- ===================================== -->
+      <section id="bertugas" class="section-panel hidden space-y-5">
+        <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">Jadual Guru Bertugas Mingguan (<span class="yr-label">2027</span>)</h3>
+              <p class="text-xs text-slate-500">Senarai bertugas mengikut minggu persekolahan (W1–W42).</p>
+            </div>
+            <button onclick="openItemModal('duty')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+              + Tambah Minggu
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-navy-800 border-b border-slate-200">
+                  <th class="px-3 py-2.5 font-semibold w-24">Minggu</th>
+                  <th class="px-3 py-2.5 font-semibold w-44">Tarikh</th>
+                  <th class="px-3 py-2.5 font-semibold">Guru Bertugas</th>
+                  <th class="admin-only-table-cell px-3 py-2.5 font-semibold text-right w-28">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="dutyTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- 5. AKTIVITI TAHUNAN                   -->
+      <!-- ===================================== -->
+      <section id="aktiviti" class="section-panel hidden space-y-5">
+        <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">Perancangan Aktiviti Tahunan (<span class="yr-label">2027</span>)</h3>
+              <p class="text-xs text-slate-500">Takwim program dan mesyuarat bulanan (Jan–Dis) mengikut unit.</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="filterActMonth" onchange="renderActivities()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700">
+                <option value="ALL">Semua Bulan</option>
+                <option value="JAN">JAN</option><option value="FEB">FEB</option><option value="MAC">MAC</option>
+                <option value="APR">APR</option><option value="MEI">MEI</option><option value="JUN">JUN</option>
+                <option value="JUL">JUL</option><option value="OGOS">OGOS</option><option value="SEPT">SEPT</option>
+                <option value="OKT">OKT</option><option value="NOV">NOV</option><option value="DIS">DIS</option>
+              </select>
+              <button onclick="openItemModal('activities')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+                + Tambah Aktiviti
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-navy-800 border-b border-slate-200">
+                  <th class="px-3 py-2.5 font-semibold w-24">Bulan</th>
+                  <th class="px-3 py-2.5 font-semibold w-32">Tarikh</th>
+                  <th class="px-3 py-2.5 font-semibold">Aktiviti / Program</th>
+                  <th class="px-3 py-2.5 font-semibold">Unit</th>
+                  <th class="admin-only-table-cell px-3 py-2.5 font-semibold text-right w-28">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="activityTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- 6. TETAPAN & SANDARAN                 -->
+      <!-- ===================================== -->
+      <section id="tetapan" class="section-panel hidden space-y-5">
+        <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="pb-3 mb-4 border-b border-slate-100">
+            <h3 class="text-base font-bold text-navy-900">Tetapan Sistem & Sandaran Data</h3>
+            <p class="text-xs text-slate-500">Maklumat rasmi sekolah, pengurusan tahun baharu, serta Eksport/Import fail JSON.</p>
+          </div>
+
+          <!-- Mesej untuk bukan Admin -->
+          <div id="guestNotice" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+            Anda sedang berada dalam <strong>Mod Paparan (Awam)</strong>. Sila log masuk sebagai Admin untuk menyunting maklumat sekolah, menyalin data ke tahun baharu, atau memuat turun/muat naik sandaran JSON.
+          </div>
+
+          <!-- Borang Tetapan Admin -->
+          <div class="admin-only-block space-y-5 mt-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-navy-800 mb-1">Nama Institusi / Sekolah</label>
+                <input id="setSchoolName" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-navy-800 mb-1">Alamat Tetap Sekolah</label>
+                <input id="setAddress" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-navy-800 mb-1">No. Telefon Rasmi</label>
+                <input id="setPhone" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-navy-800 mb-1">E-mel Sekolah</label>
+                <input id="setEmail" type="email" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-navy-800 mb-1">Nama Pengetua (Pengesahan Cetakan)</label>
+                <input id="setPrincipal" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2 border-t border-slate-100">
+              <button onclick="saveSettings()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition">
+                Simpan Maklumat Sekolah
+              </button>
+              <button onclick="openCloneYearModal()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition">
+                Salin Data ke Tahun Baharu
+              </button>
+              <button onclick="exportJSON()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition">
+                Eksport JSON
+              </button>
+              <label class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-medium cursor-pointer transition inline-flex items-center">
+                Import JSON
+                <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL LOG MASUK & BORANG -->
+  <div id="modalBackdrop" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTitle" class="text-base font-bold text-navy-900">Tajuk Modal</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <div id="modalBody" class="space-y-3"></div>
+      <div id="modalFooter" class="flex justify-end gap-2 mt-5 pt-3 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script type="module">
+    import { initializeApp } from "firebase/app";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAkHxHdIuSXz6UhzZh7q6GHKYEpx_3ocZU",
+      authDomain: "sistem-pengurusan-sekola-75dc7.firebaseapp.com",
+      projectId: "sistem-pengurusan-sekola-75dc7",
+      storageBucket: "sistem-pengurusan-sekola-75dc7.firebasestorage.app",
+      messagingSenderId: "246902483817",
+      appId: "1:246902483817:web:aefcb86c440c5e42e1abf8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+  </script>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI INTEGRASI FIREBASE (Fasa 2)
+    // Masukkan objek firebaseConfig anda di sini apabila bersedia untuk produksi.
+    // =========================================================================
+    const FIREBASE_ENABLED = false;
+    const STORAGE_KEY = "smuak_sps_v1";
+
+    // Data awal SMU(A) Khairiah Banggol Setol (Sesi 2027)
+    const defaultData = {
+      settings: {
+        name: "SMU(A) Khairiah Banggol Setol",
+        address: "17070 Pasir Mas, Kelantan.",
+        phone: "09-7909195",
+        email: "smukhairiahbs@yik.edu.my",
+        principal: "ASRI B MOHD ZAIN"
+      },
+      activeYear: "2027",
+      years: {
+        "2027": {
+          stats: { guru: 24, sokongan: 2, pelajar: 108, tahfiz: 80 },
+          teachers: [
+            { nama: "ASRI BIN MOHD ZAIN", jawatan: "Pengetua", opsyen: "B.Arab / Ugama" },
+            { nama: "ZUWAIRI BIN AB. AZIZ", jawatan: "PK Pentadbiran", opsyen: "KHB / RBT" },
+            { nama: "NORAINI BT MOHAMAD", jawatan: "PK HEM", opsyen: "B.Arab / Ugama" },
+            { nama: "HASLINA BT ABD RAHMAN", jawatan: "Bendahari", opsyen: "Geografi" },
+            { nama: "MUHAMMAD HARITH BIN CHE YAACOB", jawatan: "SU MKS & SU Pentadbiran", opsyen: "Mate / Sains" },
+            { nama: "MUHAMMAD SHOLIHIN BIN MOHD YUSOFF", jawatan: "SU Tahfiz Al-Quran", opsyen: "Tahfiz" },
+            { nama: "NOR HIDAYAH BT CHE MAT", jawatan: "SU Kurikulum & Buku Pengurusan", opsyen: "Perniagaan" },
+            { nama: "NURAINA FATIHAH BT MOHD ROZLAN", jawatan: "SU HEM", opsyen: "B.Arab / Ugama" },
+            { nama: "MUHAMAD AIZAT BIN MAT HASSAN", jawatan: "SU Ko-Kurikulum & Huffaz Mart", opsyen: "Tahfiz" },
+            { nama: "ZAKARIA BIN ABDUL HALIM", jawatan: "SU Tugas Khas & Pembangunan", opsyen: "BM / Sejarah" }
+          ],
+          roles: [
+            { unit: "Induk", jawatan: "Pengetua", nama: "Asri bin Mohd Zain" },
+            { unit: "Induk", jawatan: "PK Pentadbiran", nama: "Zuwairi bin Ab. Aziz" },
+            { unit: "Induk", jawatan: "PK HEM", nama: "Noraini binti Mohamad" },
+            { unit: "PIBG", jawatan: "YDP PIBG", nama: "Sabri bin Mat Daud" },
+            { unit: "Pentadbiran", jawatan: "SU Pentadbiran", nama: "Muhammad Harith b. Che Yaacob" },
+            { unit: "Pentadbiran", jawatan: "SU Kewangan & Tender", nama: "Haslina bt Abdul Rahman" },
+            { unit: "Kurikulum", jawatan: "SU Kurikulum", nama: "Nor Hidayah bt Che Mat" },
+            { unit: "Kurikulum", jawatan: "SU Peperiksaan SPM", nama: "Farah Hanis bt Sakri" },
+            { unit: "Tahfiz", jawatan: "SU Tahfiz", nama: "Muhammad Sholihin b. Mohd Yussoff" },
+            { unit: "Tahfiz", jawatan: "SU Musolla Al-Khairiah", nama: "Mohamad Amier b. Mohd Bahrin" },
+            { unit: "HEM", jawatan: "SU Hal Ehwal Murid", nama: "Nuraina Fatihah bt Mohd Rozlan" },
+            { unit: "HEM", jawatan: "SU Disiplin", nama: "Mohamad Amier b. Mohd Bahrin" },
+            { unit: "Ko-Kurikulum", jawatan: "SU Ko-Kurikulum", nama: "Muhamad Aizat b. Mat Hassan" },
+            { unit: "Ko-Kurikulum", jawatan: "Penyelaras PAJSK", nama: "Muhammad Faiz b. Mohd Rusli" }
+          ],
+          takwim: [
+            { kategori: "Cuti Persekutuan", perkara: "Tahun Baru Cina", tarikh: "06 & 07 Feb 2027" },
+            { kategori: "Cuti Kelantan", perkara: "Hari Nuzul Quran", tarikh: "24 Feb 2027" },
+            { kategori: "Cuti Persekutuan", perkara: "Hari Raya Puasa", tarikh: "10 & 11 Mac 2027" },
+            { kategori: "Cuti Persekutuan", perkara: "Hari Raya Qurban", tarikh: "17 & 18 Mei 2027" },
+            { kategori: "Cuti Kelantan", perkara: "Hari Keputeraan Sultan Muhammad V", tarikh: "29 & 30 Sept 2027" },
+            { kategori: "Penggal 1", perkara: "Hari Persekolahan", tarikh: "04.01.2027 – 04.03.2027" },
+            { kategori: "Penggal 1", perkara: "Cuti Pertengahan Tahun", tarikh: "21.05.2027 – 05.06.2027" },
+            { kategori: "Penggal 2", perkara: "Hari Persekolahan", tarikh: "06.06.2027 – 26.08.2027" },
+            { kategori: "Penggal 2", perkara: "Cuti Akhir Persekolahan", tarikh: "03.12.2027 – 31.12.2027" }
+          ],
+          duty: [
+            { minggu: "W1", tarikh: "04 - 07 JAN", nama: "Zakaria bin Abdul Halim / Muhamad Aizat bin Mat Hassan" },
+            { minggu: "W2", tarikh: "10 - 14 JAN", nama: "Mohamad Fauzan bin Abdullah / Mohamad Amier bin Mohd Bahrin" },
+            { minggu: "W3", tarikh: "17 - 21 JAN", nama: "Mohamad Irham bin Sahari / Muhammad Harith b. Che Yaacob" },
+            { minggu: "W4", tarikh: "24 - 28 JAN", nama: "Muhammad Faiz bin Mohd. Rusli / Muhammad Nur Asyraq" }
+          ],
+          activities: [
+            { bulan: "JAN", tarikh: "3 Jan", aktiviti: "Mesyuarat MKS Kali-1 & Pendaftaran Pelajar Lama", unit: "Pentadbiran / HEM" },
+            { bulan: "JAN", tarikh: "4 Jan", aktiviti: "PdP Hari Pertama Persekolahan Sesi 2027", unit: "Kurikulum" },
+            { bulan: "FEB", tarikh: "14 Feb", aktiviti: "Pelancaran Minggu Cinta Quran & Ihya' Ramadan", unit: "Tahfiz / HEM" },
+            { bulan: "MAC", tarikh: "24 Mac", aktiviti: "PESKO 2027", unit: "Ko-Kurikulum" },
+            { bulan: "OGOS", tarikh: "19 Ogos", aktiviti: "Majlis Idul Qura' 2027", unit: "Tahfiz" },
+            { bulan: "NOV", tarikh: "15 Nov", aktiviti: "Peperiksaan SPM & PAT 2027", unit: "Kurikulum" }
+          ]
+        }
+      }
+    };
+
+    let state = loadState();
+    let isAdmin = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultData));
+      } catch {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        // Nota Fasa 2: Panggil setDoc(doc(db, 'sps', 'utama'), state) di sini untuk Cloud Firestore.
+      } catch (e) {
+        showToast("Gagal menyimpan data tempatan.", "error");
+      }
+    }
+
+    // Toast Notification (menggantikan alert)
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const div = document.createElement("div");
+      const bg = type === "error" ? "bg-red-600" : type === "info" ? "bg-navy-800" : "bg-emerald-600";
+      div.className = `${bg} text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg pointer-events-auto transition-all`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => { div.style.opacity = "0"; setTimeout(() => div.remove(), 300); }, 2800);
+    }
+
+    // Navigasi & Responsif Sidebar
+    function showTab(tabId, btn) {
+      document.querySelectorAll(".section-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.remove("bg-accent", "text-white");
+        b.classList.add("text-slate-300");
+      });
+      if (btn) {
+        btn.classList.add("bg-accent", "text-white");
+        btn.classList.remove("text-slate-300");
+      }
+      toggleSidebar(false);
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById("sidebar");
+      const ov = document.getElementById("sidebarOverlay");
+      if (open) {
+        sb.classList.remove("-translate-x-full");
+        ov.classList.remove("hidden");
+      } else {
+        sb.classList.add("-translate-x-full");
+        ov.classList.add("hidden");
+      }
+    }
+
+    // Render Keseluruhan UI
+    function renderAll() {
+      const yr = state.activeYear;
+      const d = state.years[yr];
+
+      // Year Selector
+      const sel = document.getElementById("yearSelect");
+      sel.innerHTML = Object.keys(state.years).sort().map(y =>
+        `<option value="${y}" ${y === yr ? "selected" : ""} class="text-slate-900">${y}</option>`
+      ).join("");
+      document.querySelectorAll(".yr-label").forEach(el => el.textContent = yr);
+
+      // Maklumat Sekolah
+      document.getElementById("sidebarSchoolName").textContent = state.settings.name;
+      document.getElementById("topbarAddress").textContent = state.settings.address;
+      document.getElementById("printSchoolName").textContent = state.settings.name;
+      document.getElementById("printSchoolMeta").textContent = `${state.settings.address} | Tel: ${state.settings.phone} | E-mel: ${state.settings.email}`;
+
+      document.getElementById("setSchoolName").value = state.settings.name;
+      document.getElementById("setAddress").value = state.settings.address;
+      document.getElementById("setPhone").value = state.settings.phone;
+      document.getElementById("setEmail").value = state.settings.email;
+      document.getElementById("setPrincipal").value = state.settings.principal;
+
+      // Statistik
+      document.getElementById("statGuru").textContent = d.stats.guru;
+      document.getElementById("statSokongan").textContent = d.stats.sokongan;
+      document.getElementById("statPelajar").textContent = d.stats.pelajar;
+      document.getElementById("statTahfiz").textContent = d.stats.tahfiz;
+
+      // Jadual
+      renderTeachers();
+      renderTakwim();
+      renderRoles();
+      renderOrgChart();
+      renderDuty();
+      renderActivities();
+    }
+
+    function renderTeachers() {
+      const list = state.years[state.activeYear].teachers;
+      document.getElementById("teacherTable").innerHTML = list.map((t, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2.5 text-slate-500">${i + 1}</td>
+          <td class="px-3 py-2.5">
+            <div class="font-semibold text-navy-900">${escapeHtml(t.nama)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(t.jawatan)}</div>
+          </td>
+          <td class="px-3 py-2.5 text-slate-700">${escapeHtml(t.opsyen)}</td>
+          <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
+            <button onclick="openItemModal('teachers', ${i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('teachers', ${i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Tiada rekod guru.</td></tr>`;
+    }
+
+    function renderTakwim() {
+      const list = state.years[state.activeYear].takwim;
+      document.getElementById("takwimTable").innerHTML = list.map((t, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-navy-800">${escapeHtml(t.kategori)}</span></td>
+          <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(t.perkara)}</td>
+          <td class="px-3 py-2.5 text-slate-600">${escapeHtml(t.tarikh)}</td>
+          <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
+            <button onclick="openItemModal('takwim', ${i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('takwim', ${i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Tiada rekod takwim.</td></tr>`;
+    }
+
+    function renderRoles() {
+      const filter = document.getElementById("filterRoleUnit").value;
+      const list = state.years[state.activeYear].roles;
+      const filtered = list.map((r, idx) => ({ ...r, idx })).filter(r => filter === "ALL" || r.unit === filter);
+
+      document.getElementById("roleTable").innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-navy-900/10 text-navy-900">${escapeHtml(r.unit)}</span></td>
+          <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(r.jawatan)}</td>
+          <td class="px-3 py-2.5 text-slate-700">${escapeHtml(r.nama)}</td>
+          <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
+            <button onclick="openItemModal('roles', ${r.idx})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('roles', ${r.idx})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Tiada rekod jawatan bagi unit ini.</td></tr>`;
+    }
+
+    function renderOrgChart() {
+      const roles = state.years[state.activeYear].roles;
+      const pengetua = roles.find(r => r.jawatan.toLowerCase().includes("pengetua")) || roles[0];
+      const indukLain = roles.filter(r => r.unit === "Induk" && r !== pengetua);
+      const units = ["Pentadbiran", "Kurikulum", "Tahfiz", "HEM", "Ko-Kurikulum"];
+
+      const unitCards = units.map(u => {
+        const items = roles.filter(r => r.unit === u);
+        if (!items.length) return "";
+        return `
+          <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-navy-900 rounded-xl p-3.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Unit ${u}</h4>
+            <ul class="space-y-1.5">
+              ${items.map(it => `
+                <li class="text-xs bg-white border border-slate-100 rounded-lg px-2.5 py-1.5">
+                  <div class="font-semibold text-accent">${escapeHtml(it.jawatan)}</div>
+                  <div class="text-slate-700">${escapeHtml(it.nama)}</div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("orgChartContainer").innerHTML = `
+        <div class="flex flex-col items-center">
+          ${pengetua ? `
+            <div class="bg-navy-900 text-white rounded-xl px-6 py-3 text-center shadow-md min-w-[220px]">
+              <div class="text-[10px] uppercase tracking-widest text-slate-300 font-semibold">${escapeHtml(pengetua.jawatan)}</div>
+              <div class="text-sm font-bold mt-0.5">${escapeHtml(pengetua.nama)}</div>
+            </div>
+          ` : ""}
+          <div class="org-connector-v"></div>
+          <div class="w-full max-w-2xl border-t-2 border-navy-900 pt-3 flex flex-wrap justify-center gap-3">
+            ${indukLain.map(p => `
+              <div class="bg-white border-2 border-navy-800 rounded-xl px-4 py-2.5 text-center shadow-sm min-w-[190px]">
+                <div class="text-[10px] uppercase tracking-wider text-accent font-bold">${escapeHtml(p.jawatan)}</div>
+                <div class="text-xs font-semibold text-navy-900 mt-0.5">${escapeHtml(p.nama)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="org-connector-v"></div>
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-1">
+            ${unitCards}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDuty() {
+      const list = state.years[state.activeYear].duty;
+      document.getElementById("dutyTable").innerHTML = list.map((w, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2.5 font-bold text-navy-900">${escapeHtml(w.minggu)}</td>
+          <td class="px-3 py-2.5 text-slate-600">${escapeHtml(w.tarikh)}</td>
+          <td class="px-3 py-2.5 text-slate-800">${escapeHtml(w.nama)}</td>
+          <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
+            <button onclick="openItemModal('duty', ${i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('duty', ${i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Tiada rekod bertugas.</td></tr>`;
+    }
+
+    function renderActivities() {
+      const filter = document.getElementById("filterActMonth").value;
+      const list = state.years[state.activeYear].activities;
+      const filtered = list.map((a, idx) => ({ ...a, idx })).filter(a => filter === "ALL" || a.bulan === filter);
+
+      document.getElementById("activityTable").innerHTML = filtered.map(a => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-bold bg-accent/10 text-accent">${escapeHtml(a.bulan)}</span></td>
+          <td class="px-3 py-2.5 text-slate-600">${escapeHtml(a.tarikh)}</td>
+          <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(a.aktiviti)}</td>
+          <td class="px-3 py-2.5 text-slate-600">${escapeHtml(a.unit)}</td>
+          <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
+            <button onclick="openItemModal('activities', ${a.idx})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('activities', ${a.idx})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">Tiada aktiviti bagi bulan ini.</td></tr>`;
+    }
+
+    function changeYear(y) {
+      state.activeYear = y;
+      saveState();
+      renderAll();
+      showToast(`Beralih ke sesi tahun ${y}.`, "info");
+    }
+
+    // =========================================================================
+    // MODAL UTILITI & LOG MASUK ADMIN
+    // =========================================================================
+    function openModal(title, bodyHtml, footerHtml) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalFooter").innerHTML = footerHtml;
+      const mb = document.getElementById("modalBackdrop");
+      mb.classList.remove("hidden");
+      mb.classList.add("flex");
+    }
+
+    function closeModal() {
+      const mb = document.getElementById("modalBackdrop");
+      mb.classList.add("hidden");
+      mb.classList.remove("flex");
+    }
+
+    function openLoginModal() {
+      openModal(
+        "Log Masuk Admin (Firebase Auth)",
+        `
+          <div>
+            <label class="block text-xs font-semibold text-navy-800 mb-1">E-mel Admin</label>
+            <input id="loginEmail" type="email" value="admin@smuak.edu.my" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy-800 mb-1">Kata Laluan</label>
+            <input id="loginPass" type="password" value="admin2027" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+          </div>
+          <p class="text-[11px] text-slate-500">Mod prototaip tempatan aktif. Klik <strong>Log Masuk</strong> untuk menguji semua fungsi Admin sebelum menyambung kunci Firebase sebenar.</p>
+        `,
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
+          <button onclick="loginAdmin()" class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold">Log Masuk</button>
+        `
+      );
+    }
+
+    function loginAdmin() {
+      isAdmin = true;
+      document.body.classList.add("is-admin");
+      document.getElementById("loginBtn").classList.add("hidden");
+      document.getElementById("guestNotice").classList.add("hidden");
+      document.getElementById("authStatusText").textContent = "Mod Admin Aktif";
+      const badge = document.getElementById("authBadge");
+      badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-900/60 text-emerald-300 border border-emerald-500/30";
+      badge.querySelector("span").className = "w-2 h-2 rounded-full bg-emerald-400";
+      closeModal();
+      showToast("Berjaya log masuk sebagai Admin.");
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.body.classList.remove("is-admin");
+      document.getElementById("loginBtn").classList.remove("hidden");
+      document.getElementById("guestNotice").classList.remove("hidden");
+      document.getElementById("authStatusText").textContent = "Mod Paparan (Awam)";
+      const badge = document.getElementById("authBadge");
+      badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300";
+      badge.querySelector("span").className = "w-2 h-2 rounded-full bg-slate-400";
+      showToast("Anda telah log keluar daripada Mod Admin.", "info");
+    }
+
+    // =========================================================================
+    // BORANG TAMBAH / EDIT / PADAM DINAMIK
+    // =========================================================================
+    const schemas = {
+      teachers: {
+        title: "Rekod Guru",
+        fields: [
+          { key: "nama", label: "Nama Penuh", type: "text" },
+          { key: "jawatan", label: "Jawatan", type: "text" },
+          { key: "opsyen", label: "Opsyen", type: "text" }
+        ]
+      },
+      takwim: {
+        title: "Rekod Takwim",
+        fields: [
+          { key: "kategori", label: "Kategori", type: "select", options: ["Cuti Persekutuan", "Cuti Kelantan", "Penggal 1", "Penggal 2"] },
+          { key: "perkara", label: "Perkara / Nama Cuti", type: "text" },
+          { key: "tarikh", label: "Tarikh", type: "text" }
+        ]
+      },
+      roles: {
+        title: "Jawatan & Tugas",
+        fields: [
+          { key: "unit", label: "Unit", type: "select", options: ["Induk", "PIBG", "Pentadbiran", "Kurikulum", "Tahfiz", "HEM", "Ko-Kurikulum"] },
+          { key: "jawatan", label: "Jawatan", type: "text" },
+          { key: "nama", label: "Nama Guru / Pegawai", type: "text" }
+        ]
+      },
+      duty: {
+        title: "Jadual Guru Bertugas",
+        fields: [
+          { key: "minggu", label: "Minggu (cth: W5)", type: "text" },
+          { key: "tarikh", label: "Tarikh (cth: 31 JAN - 04 FEB)", type: "text" },
+          { key: "nama", label: "Nama Guru Bertugas", type: "text" }
+        ]
+      },
+      activities: {
+        title: "Aktiviti Tahunan",
+        fields: [
+          { key: "bulan", label: "Bulan", type: "select", options: ["JAN","FEB","MAC","APR","MEI","JUN","JUL","OGOS","SEPT","OKT","NOV","DIS"] },
+          { key: "tarikh", label: "Tarikh", type: "text" },
+          { key: "aktiviti", label: "Nama Aktiviti", type: "text" },
+          { key: "unit", label: "Unit", type: "text" }
+        ]
+      }
+    };
+
+    function openItemModal(collection, idx = -1) {
+      const schema = schemas[collection];
+      const existing = idx >= 0 ? state.years[state.activeYear][collection][idx] : {};
+
+      const bodyHtml = schema.fields.map(f => {
+        const val = existing[f.key] || "";
+        if (f.type === "select") {
+          return `
+            <div>
+              <label class="block text-xs font-semibold text-navy-800 mb-1">${f.label}</label>
+              <select id="field_${f.key}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+                ${f.options.map(o => `<option value="${o}" ${o === val ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+            </div>
+          `;
+        }
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-navy-800 mb-1">${f.label}</label>
+            <input id="field_${f.key}" type="text" value="${escapeHtml(val)}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+          </div>
+        `;
+      }).join("");
+
+      openModal(
+        idx >= 0 ? `Sunting ${schema.title}` : `Tambah ${schema.title}`,
+        bodyHtml,
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
+          <button onclick="saveItem('${collection}', ${idx})" class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold">Simpan</button>
+        `
+      );
+    }
+
+    function saveItem(collection, idx) {
+      const schema = schemas[collection];
+      const obj = {};
+      for (const f of schema.fields) {
+        const val = document.getElementById(`field_${f.key}`).value.trim();
+        if (!val) { showToast(`Sila lengkapkan ruangan ${f.label}.`, "error"); return; }
+        obj[f.key] = val;
+      }
+      if (idx >= 0) {
+        state.years[state.activeYear][collection][idx] = obj;
+        showToast("Rekod berjaya dikemas kini.");
+      } else {
+        state.years[state.activeYear][collection].push(obj);
+        showToast("Rekod baharu berjaya ditambah.");
+      }
+      saveState();
+      renderAll();
+      closeModal();
+    }
+
+    function deleteItem(collection, idx) {
+      openModal(
+        "Sahkan Padam",
+        `<p class="text-sm text-slate-600">Adakah anda pasti mahu memadam rekod ini? Tindakan ini tidak boleh dikembalikan.</p>`,
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
+          <button onclick="confirmDelete('${collection}', ${idx})" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Ya, Padam</button>
+        `
+      );
+    }
+
+    function confirmDelete(collection, idx) {
+      state.years[state.activeYear][collection].splice(idx, 1);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast("Rekod telah dipadam.");
+    }
+
+    // =========================================================================
+    // TETAPAN, SALIN TAHUN & SANDARAN JSON
+    // =========================================================================
+    function saveSettings() {
+      state.settings.name = document.getElementById("setSchoolName").value.trim();
+      state.settings.address = document.getElementById("setAddress").value.trim();
+      state.settings.phone = document.getElementById("setPhone").value.trim();
+      state.settings.email = document.getElementById("setEmail").value.trim();
+      state.settings.principal = document.getElementById("setPrincipal").value.trim();
+      saveState();
+      renderAll();
+      showToast("Maklumat sekolah berjaya disimpan.");
+    }
+
+    function openCloneYearModal() {
+      const nextYear = String(parseInt(state.activeYear, 10) + 1);
+      openModal(
+        "Salin Data ke Tahun Baharu",
+        `
+          <p class="text-xs text-slate-600">Semua data daripada sesi <strong>${state.activeYear}</strong> akan disalin ke tahun baharu untuk memudahkan suntingan.</p>
+          <div>
+            <label class="block text-xs font-semibold text-navy-800 mb-1">Tahun Akademik Baharu</label>
+            <input id="newYearInput" type="number" value="${nextYear}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+          </div>
+        `,
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
+          <button onclick="confirmCloneYear()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Salin Sekarang</button>
+        `
+      );
+    }
+
+    function confirmCloneYear() {
+      const newYr = document.getElementById("newYearInput").value.trim();
+      if (!newYr || state.years[newYr]) {
+        showToast("Tahun tidak sah atau sudah wujud.", "error");
+        return;
+      }
+      state.years[newYr] = JSON.parse(JSON.stringify(state.years[state.activeYear]));
+      state.activeYear = newYr;
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(`Data berjaya disalin ke tahun ${newYr}.`);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sandaran-sps-smuak-${state.activeYear}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Fail sandaran JSON berjaya dimuat turun.");
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.years || !parsed.settings) throw new Error("Format tidak sah");
+          state = parsed;
+          saveState();
+          renderAll();
+          showToast("Fail sandaran JSON berjaya diimport.");
+        } catch {
+          showToast("Fail JSON tidak sah atau rosak.", "error");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Mula aplikasi
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
