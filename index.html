@@ -89,6 +89,15 @@
       background-color: #0f2038;
       transform: translateX(-1px);
     }
+    .org-direct-drop {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background-color: #ef4444;
+      transform: translateX(-1px);
+    }
 
     /* Gaya Cetak */
     @media print {
@@ -1182,6 +1191,18 @@
           </div>
         `;
       };
+      const directVerticalConnector = count => {
+        const gridCols = count > 2 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1 sm:grid-cols-2";
+        return `
+          <div class="grid ${gridCols} gap-3 h-5">
+            ${Array.from({ length: count }, () => `
+              <div class="relative h-5">
+                <span class="org-direct-drop"></span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      };
       const branchCards = branches.map(branch => {
         const units = branch.units || [];
         const unitHeaderCards = units.map(unit => {
@@ -1225,8 +1246,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 ${headerGridCols} gap-3">
               ${unitHeaderCards}
             </div>
-            <div class="org-connector-v"></div>
-            ${branchConnector(units.length)}
+            ${directVerticalConnector(units.length)}
             <div class="grid grid-cols-1 sm:grid-cols-2 ${headerGridCols} gap-3">
               ${unitItemColumns}
             </div>
