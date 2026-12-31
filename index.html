@@ -218,9 +218,15 @@
               <h3 class="text-base font-bold text-navy-900">Carta Organisasi Induk (<span class="yr-label">2027</span>)</h3>
               <p class="text-xs text-slate-500">Dijana secara automatik daripada data Menu 3: Jawatan & Tugas.</p>
             </div>
-            <button onclick="showTab('jawatan', document.querySelector('[data-tab=jawatan]'))" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
-              Sunting Jawatan
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="relative">
+                <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+                <input id="searchProfile" oninput="renderOrgChart()" type="search" placeholder="Pencarian Pintar" class="w-44 sm:w-52 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <button onclick="showTab('jawatan', document.querySelector('[data-tab=jawatan]'))" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+                Sunting Jawatan
+              </button>
+            </div>
           </div>
           <div id="orgChartContainer" class="py-2"></div>
         </div>
@@ -234,9 +240,15 @@
         <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
             <h3 class="text-base font-bold text-navy-900">Senarai Guru & Opsyen (<span class="yr-label">2027</span>)</h3>
-            <button onclick="openItemModal('teachers')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
-              + Tambah Guru
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="relative">
+                <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+                <input id="searchTeacher" oninput="renderTeachers()" type="search" placeholder="Pencarian Pintar" class="w-44 sm:w-52 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <button onclick="openItemModal('teachers')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+                + Tambah Guru
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
@@ -265,9 +277,15 @@
               <h3 class="text-base font-bold text-navy-900">Hari Kelepasan Am & Kalendar Akademik (<span class="yr-label">2027</span>)</h3>
               <p class="text-xs text-slate-500">Merangkumi cuti Persekutuan, Negeri Kelantan & penggal persekolahan.</p>
             </div>
-            <button onclick="openItemModal('takwim')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
-              + Tambah Tarikh
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="relative">
+                <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+                <input id="searchTakwim" oninput="renderTakwim()" type="search" placeholder="Pencarian Pintar" class="w-44 sm:w-52 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <button onclick="openItemModal('takwim')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+                + Tambah Tarikh
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
@@ -296,6 +314,10 @@
               <p class="text-xs text-slate-500">Perubahan di sini akan mengemas kini Carta Organisasi secara automatik.</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
+              <div class="relative">
+                <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+                <input id="searchRole" oninput="renderRoles()" type="search" placeholder="Pencarian Pintar" class="w-44 sm:w-52 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
               <select id="filterRoleUnit" onchange="renderRoles()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700">
                 <option value="ALL">Semua Unit</option>
                 <option value="Induk">Induk</option>
@@ -337,9 +359,15 @@
               <h3 class="text-base font-bold text-navy-900">Jadual Guru Bertugas Mingguan (<span class="yr-label">2027</span>)</h3>
               <p class="text-xs text-slate-500">Senarai bertugas mengikut minggu persekolahan (W1–W42).</p>
             </div>
-            <button onclick="openItemModal('duty')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
-              + Tambah Minggu
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="relative">
+                <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+                <input id="searchDuty" oninput="renderDuty()" type="search" placeholder="Pencarian Pintar" class="w-44 sm:w-52 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
+              <button onclick="openItemModal('duty')" class="admin-only items-center px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium transition">
+                + Tambah Minggu
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
@@ -368,6 +396,10 @@
               <p class="text-xs text-slate-500">Takwim program dan mesyuarat bulanan (Jan–Dis) mengikut unit.</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
+              <div class="relative">
+                <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+                <input id="searchActivity" oninput="renderActivities()" type="search" placeholder="Pencarian Pintar" class="w-44 sm:w-52 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent" />
+              </div>
               <select id="filterActMonth" onchange="renderActivities()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700">
                 <option value="ALL">Semua Bulan</option>
                 <option value="JAN">JAN</option><option value="FEB">FEB</option><option value="MAC">MAC</option>
@@ -834,9 +866,13 @@
 
     function renderTeachers() {
       const list = state.years[state.activeYear].teachers;
-      document.getElementById("teacherTable").innerHTML = list.map((t, i) => `
+      const search = document.getElementById("searchTeacher").value.trim().toLowerCase();
+      const filtered = list.map((t, i) => ({ ...t, i })).filter(t =>
+        !search || `${t.nama || ""} ${t.jawatan || ""} ${t.kelulusan || ""} ${t.opsyen || ""}`.toLowerCase().includes(search)
+      );
+      document.getElementById("teacherTable").innerHTML = filtered.map(t => `
         <tr class="hover:bg-slate-50">
-          <td class="px-3 py-2.5 text-slate-500">${i + 1}</td>
+          <td class="px-3 py-2.5 text-slate-500">${t.i + 1}</td>
           <td class="px-3 py-2.5">
             <div class="font-semibold text-navy-900">${escapeHtml(t.nama)}</div>
             <div class="text-xs text-slate-500">${escapeHtml(t.jawatan)}</div>
@@ -844,8 +880,8 @@
           <td class="px-3 py-2.5 text-slate-700 whitespace-pre-line">${escapeHtml(t.kelulusan || "")}</td>
           <td class="px-3 py-2.5 text-slate-700">${escapeHtml(t.opsyen)}</td>
           <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
-            <button onclick="openItemModal('teachers', ${i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
-            <button onclick="deleteItem('teachers', ${i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+            <button onclick="openItemModal('teachers', ${t.i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('teachers', ${t.i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
           </td>
         </tr>
       `).join("") || `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">Tiada rekod guru.</td></tr>`;
@@ -853,14 +889,18 @@
 
     function renderTakwim() {
       const list = state.years[state.activeYear].takwim;
-      document.getElementById("takwimTable").innerHTML = list.map((t, i) => `
+      const search = document.getElementById("searchTakwim").value.trim().toLowerCase();
+      const filtered = list.map((t, i) => ({ ...t, i })).filter(t =>
+        !search || `${t.kategori || ""} ${t.perkara || ""} ${t.tarikh || ""}`.toLowerCase().includes(search)
+      );
+      document.getElementById("takwimTable").innerHTML = filtered.map(t => `
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-navy-800">${escapeHtml(t.kategori)}</span></td>
           <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(t.perkara)}</td>
           <td class="px-3 py-2.5 text-slate-600">${escapeHtml(t.tarikh)}</td>
           <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
-            <button onclick="openItemModal('takwim', ${i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
-            <button onclick="deleteItem('takwim', ${i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+            <button onclick="openItemModal('takwim', ${t.i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('takwim', ${t.i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
           </td>
         </tr>
       `).join("") || `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Tiada rekod takwim.</td></tr>`;
@@ -868,8 +908,13 @@
 
     function renderRoles() {
       const filter = document.getElementById("filterRoleUnit").value;
+      const search = document.getElementById("searchRole").value.trim().toLowerCase();
       const list = state.years[state.activeYear].roles;
-      const filtered = list.map((r, idx) => ({ ...r, idx })).filter(r => filter === "ALL" || r.unit === filter);
+      const filtered = list.map((r, idx) => ({ ...r, idx })).filter(r => {
+        const unitMatch = filter === "ALL" || r.unit === filter;
+        const searchText = `${r.unit || ""} ${r.jawatan || ""} ${r.nama || ""}`.toLowerCase();
+        return unitMatch && (!search || searchText.includes(search));
+      });
 
       document.getElementById("roleTable").innerHTML = filtered.map(r => `
         <tr class="hover:bg-slate-50">
@@ -887,16 +932,20 @@
     function renderOrgChart() {
       const roles = state.years[state.activeYear].roles;
       const customOrgChart = state.years[state.activeYear].orgChart;
+      const search = document.getElementById("searchProfile").value.trim().toLowerCase();
       if (customOrgChart) {
-        renderCustomOrgChart(customOrgChart);
+        renderCustomOrgChart(filterCustomOrgChart(customOrgChart, search));
         return;
       }
-      const pengetua = roles.find(r => r.jawatan.toLowerCase().includes("pengetua")) || roles[0];
-      const indukLain = roles.filter(r => r.unit === "Induk" && r !== pengetua);
+      const filteredRoles = search
+        ? roles.filter(r => `${r.unit || ""} ${r.jawatan || ""} ${r.nama || ""}`.toLowerCase().includes(search))
+        : roles;
+      const pengetua = filteredRoles.find(r => r.jawatan.toLowerCase().includes("pengetua")) || filteredRoles[0];
+      const indukLain = filteredRoles.filter(r => r.unit === "Induk" && r !== pengetua);
       const units = ["Pentadbiran", "Kurikulum", "Tahfiz", "HEM", "Ko-Kurikulum"];
 
       const unitCards = units.map(u => {
-        const items = roles.filter(r => r.unit === u);
+        const items = filteredRoles.filter(r => r.unit === u);
         if (!items.length) return "";
         return `
           <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-navy-900 rounded-xl p-3.5">
@@ -936,6 +985,28 @@
           </div>
         </div>
       `;
+    }
+
+    function filterCustomOrgChart(chart, search) {
+      if (!search) return chart;
+      const matches = value => String(value || "").toLowerCase().includes(search);
+      const pengetua = chart.pengetua && matches(`${chart.pengetua.jawatan} ${chart.pengetua.nama}`)
+        ? chart.pengetua
+        : null;
+      const induk = (chart.induk || []).filter(p => matches(`${p.jawatan} ${p.nama}`));
+      const branches = (chart.branches || []).map(branch => {
+        const branchMatches = matches(`${branch.jawatan} ${branch.nama}`);
+        const units = (branch.units || []).map(unit => {
+          const unitMatches = matches(unit.title);
+          const items = unitMatches
+            ? (unit.items || [])
+            : (unit.items || []).filter(item => matches(`${item.jawatan} ${item.nama}`));
+          return items.length || unitMatches ? { ...unit, items } : null;
+        }).filter(Boolean);
+        if (branchMatches) return branch;
+        return units.length ? { ...branch, units } : null;
+      }).filter(Boolean);
+      return { ...chart, pengetua, induk, branches };
     }
 
     function renderCustomOrgChart(chart) {
@@ -993,14 +1064,18 @@
 
     function renderDuty() {
       const list = state.years[state.activeYear].duty;
-      document.getElementById("dutyTable").innerHTML = list.map((w, i) => `
+      const search = document.getElementById("searchDuty").value.trim().toLowerCase();
+      const filtered = list.map((w, i) => ({ ...w, i })).filter(w =>
+        !search || `${w.minggu || ""} ${w.tarikh || ""} ${w.nama || ""}`.toLowerCase().includes(search)
+      );
+      document.getElementById("dutyTable").innerHTML = filtered.map(w => `
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2.5 font-bold text-navy-900">${escapeHtml(w.minggu)}</td>
           <td class="px-3 py-2.5 text-slate-600">${escapeHtml(w.tarikh)}</td>
           <td class="px-3 py-2.5 text-slate-800">${escapeHtml(w.nama)}</td>
           <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
-            <button onclick="openItemModal('duty', ${i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
-            <button onclick="deleteItem('duty', ${i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
+            <button onclick="openItemModal('duty', ${w.i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
+            <button onclick="deleteItem('duty', ${w.i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
           </td>
         </tr>
       `).join("") || `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Tiada rekod bertugas.</td></tr>`;
@@ -1008,9 +1083,14 @@
 
     function renderActivities() {
       const filter = document.getElementById("filterActMonth").value;
+      const search = document.getElementById("searchActivity").value.trim().toLowerCase();
       const list = state.years[state.activeYear].activities;
-      const filtered = list.map((a, idx) => ({ ...a, idx })).filter(a => filter === "ALL" || a.bulan === filter);
-
+      const filtered = list.map((a, idx) => ({ ...a, idx })).filter(a => {
+        const monthMatch = filter === "ALL" || a.bulan === filter;
+        const searchText = `${a.bulan || ""} ${a.tarikh || ""} ${a.aktiviti || ""} ${a.unit || ""}`.toLowerCase();
+        return monthMatch && (!search || searchText.includes(search));
+      });
+ 
       document.getElementById("activityTable").innerHTML = filtered.map(a => `
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-bold bg-accent/10 text-accent">${escapeHtml(a.bulan)}</span></td>
