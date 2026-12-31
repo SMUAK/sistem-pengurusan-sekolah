@@ -332,10 +332,11 @@
       <section id="data-sekolah" class="section-panel hidden space-y-5">
         <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
           <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-100">DATA STAF AKADEMIK</h3>
+          <button onclick="openSchoolDataModal('academic')" class="admin-only items-center px-3 py-1.5 mb-3 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium">+ Tambah Baris</button>
           <div class="overflow-x-auto">
             <table class="w-full text-sm border-collapse border border-slate-400">
-              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">BIL</th><th class="border border-slate-400 px-2 py-2">KATEGORI GURU</th><th class="border border-slate-400 px-2 py-2">LELAKI</th><th class="border border-slate-400 px-2 py-2">PEREMPUAN</th><th class="border border-slate-400 px-2 py-2">JUMLAH</th></tr></thead>
-              <tbody>
+              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">BIL</th><th class="border border-slate-400 px-2 py-2">KATEGORI GURU</th><th class="border border-slate-400 px-2 py-2">LELAKI</th><th class="border border-slate-400 px-2 py-2">PEREMPUAN</th><th class="border border-slate-400 px-2 py-2">JUMLAH</th><th class="admin-only-table-cell border border-slate-400 px-2 py-2">TINDAKAN</th></tr></thead>
+              <tbody id="academicTable">
                 <tr><td class="border border-slate-400 px-2 py-2">1.</td><td class="border border-slate-400 px-2 py-2">Siswazah DG 100/41</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">-</td><td class="border border-slate-400 px-2 py-2 text-center">1</td></tr>
                 <tr><td class="border border-slate-400 px-2 py-2">2.</td><td class="border border-slate-400 px-2 py-2">Siswazah DG 96/41</td><td class="border border-slate-400 px-2 py-2 text-center">-</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">1</td></tr>
                 <tr><td class="border border-slate-400 px-2 py-2">3.</td><td class="border border-slate-400 px-2 py-2">Siswazah DG 54/41</td><td class="border border-slate-400 px-2 py-2 text-center">2</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">3</td></tr>
@@ -349,10 +350,11 @@
 
         <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
           <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-100">DATA PELAJAR & SENARAI GURU KELAS 2027</h3>
+          <button onclick="openSchoolDataModal('classes')" class="admin-only items-center px-3 py-1.5 mb-3 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium">+ Tambah Baris</button>
           <div class="overflow-x-auto">
             <table class="w-full text-xs border-collapse border border-slate-400">
-              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">TINGKATAN</th><th class="border border-slate-400 px-2 py-2">BIL. KELAS</th><th class="border border-slate-400 px-2 py-2">BANIN</th><th class="border border-slate-400 px-2 py-2">BANAT</th><th class="border border-slate-400 px-2 py-2">BIL. PELAJAR</th><th class="border border-slate-400 px-2 py-2">NAMA GURU KELAS</th></tr></thead>
-              <tbody>
+              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">TINGKATAN</th><th class="border border-slate-400 px-2 py-2">BIL. KELAS</th><th class="border border-slate-400 px-2 py-2">BANIN</th><th class="border border-slate-400 px-2 py-2">BANAT</th><th class="border border-slate-400 px-2 py-2">BIL. PELAJAR</th><th class="border border-slate-400 px-2 py-2">NAMA GURU KELAS</th><th class="admin-only-table-cell border border-slate-400 px-2 py-2">TINDAKAN</th></tr></thead>
+              <tbody id="classesTable">
                 <tr><td class="border border-slate-400 px-2 py-2">1 IBNU SINA</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">14</td><td class="border border-slate-400 px-2 py-2 text-center">-</td><td class="border border-slate-400 px-2 py-2 text-center">14</td><td class="border border-slate-400 px-2 py-2">Wan Maryam Husna Bt Wan Mohd. Shukri</td></tr>
                 <tr><td class="border border-slate-400 px-2 py-2">2 IBNU SINA</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">12</td><td class="border border-slate-400 px-2 py-2 text-center">-</td><td class="border border-slate-400 px-2 py-2 text-center">12</td><td class="border border-slate-400 px-2 py-2">Haslina Bt Abdul Halim</td></tr>
                 <tr><td class="border border-slate-400 px-2 py-2">3 IBNU SINA</td><td class="border border-slate-400 px-2 py-2 text-center">2</td><td class="border border-slate-400 px-2 py-2 text-center">13</td><td class="border border-slate-400 px-2 py-2 text-center">-</td><td class="border border-slate-400 px-2 py-2 text-center">24</td><td class="border border-slate-400 px-2 py-2">Zakaria B. Abd Halim</td></tr>
@@ -370,9 +372,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
             <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-100">DATA PELAJAR & SENARAI GURU AL-QURAN 2027</h3>
+            <button onclick="openSchoolDataModal('quran')" class="admin-only items-center px-3 py-1.5 mb-3 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium">+ Tambah Baris</button>
             <table class="w-full text-xs border-collapse border border-slate-400">
-              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">TINGKATAN</th><th class="border border-slate-400 px-2 py-2">BIL. PELAJAR TAHFIZ</th><th class="border border-slate-400 px-2 py-2">NAMA GURU AL-QURAN</th></tr></thead>
-              <tbody>
+              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">TINGKATAN</th><th class="border border-slate-400 px-2 py-2">BIL. PELAJAR TAHFIZ</th><th class="border border-slate-400 px-2 py-2">NAMA GURU AL-QURAN</th><th class="admin-only-table-cell border border-slate-400 px-2 py-2">TINDAKAN</th></tr></thead>
+              <tbody id="quranTable">
                 <tr><td class="border border-slate-400 px-2 py-2">1 Ibnu Sina</td><td class="border border-slate-400 px-2 py-2 text-center">14</td><td class="border border-slate-400 px-2 py-2">Mohamad Amier bin Mohamad Bahrin</td></tr>
                 <tr><td class="border border-slate-400 px-2 py-2">2 Ibnu Sina</td><td class="border border-slate-400 px-2 py-2 text-center">11</td><td class="border border-slate-400 px-2 py-2">Mohamad Irham bin Sahari</td></tr>
                 <tr><td class="border border-slate-400 px-2 py-2">3 Ibnu Sina</td><td class="border border-slate-400 px-2 py-2 text-center">19</td><td class="border border-slate-400 px-2 py-2">Mohamad Fauzan bin Abdullah</td></tr>
@@ -384,9 +387,10 @@
           </div>
           <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
             <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-100">DATA STAF SOKONGAN</h3>
+            <button onclick="openSchoolDataModal('support')" class="admin-only items-center px-3 py-1.5 mb-3 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-medium">+ Tambah Baris</button>
             <table class="w-full text-xs border-collapse border border-slate-400">
-              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">BIL</th><th class="border border-slate-400 px-2 py-2">KATEGORI STAF</th><th class="border border-slate-400 px-2 py-2">LELAKI</th><th class="border border-slate-400 px-2 py-2">PEREMPUAN</th><th class="border border-slate-400 px-2 py-2">JUMLAH</th></tr></thead>
-              <tbody>
+              <thead><tr class="bg-slate-100"><th class="border border-slate-400 px-2 py-2">BIL</th><th class="border border-slate-400 px-2 py-2">KATEGORI STAF</th><th class="border border-slate-400 px-2 py-2">LELAKI</th><th class="border border-slate-400 px-2 py-2">PEREMPUAN</th><th class="border border-slate-400 px-2 py-2">JUMLAH</th><th class="admin-only-table-cell border border-slate-400 px-2 py-2">TINDAKAN</th></tr></thead>
+              <tbody id="supportTable">
                 <tr><td class="border border-slate-400 px-2 py-2">1.</td><td class="border border-slate-400 px-2 py-2">Pembantu Tadbir</td><td class="border border-slate-400 px-2 py-2 text-center">-</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">1</td></tr>
                 <tr><td class="border border-slate-400 px-2 py-2">2.</td><td class="border border-slate-400 px-2 py-2">Pengawal Keselamatan (HT)</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">-</td><td class="border border-slate-400 px-2 py-2 text-center">1</td></tr>
                 <tr class="font-bold bg-slate-50"><td colspan="2" class="border border-slate-400 px-2 py-2 text-center">JUMLAH</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">1</td><td class="border border-slate-400 px-2 py-2 text-center">2</td></tr>
@@ -777,6 +781,36 @@
       years: {
         "2027": {
           stats: { guru: 24, sokongan: 2, pelajar: 108, tahfiz: 80 },
+          dataSchool: {
+            academic: [
+              { bil: "1.", kategori: "Siswazah DG 100/41", lelaki: "1", perempuan: "-", jumlah: "1" },
+              { bil: "2.", kategori: "Siswazah DG 96/41", lelaki: "-", perempuan: "1", jumlah: "1" },
+              { bil: "3.", kategori: "Siswazah DG 54/41", lelaki: "2", perempuan: "1", jumlah: "3" },
+              { bil: "4.", kategori: "Guru Sandaran (DC 41)", lelaki: "7", perempuan: "9", jumlah: "16" },
+              { bil: "5.", kategori: "Guru Sandaran (DB 29)", lelaki: "1", perempuan: "2", jumlah: "3" }
+            ],
+            classes: [
+              { tingkatan: "1 IBNU SINA", bilKelas: "1", banin: "14", banat: "-", bilPelajar: "14", namaGuru: "Wan Maryam Husna Bt Wan Mohd. Shukri" },
+              { tingkatan: "2 IBNU SINA", bilKelas: "1", banin: "12", banat: "-", bilPelajar: "12", namaGuru: "Haslina Bt Abdul Halim" },
+              { tingkatan: "3 IBNU SINA", bilKelas: "2", banin: "13", banat: "-", bilPelajar: "24", namaGuru: "Zakaria B. Abd Halim" },
+              { tingkatan: "3 IBNU KHALDUN", bilKelas: "1", banin: "10", banat: "1", bilPelajar: "11", namaGuru: "Hafifah Bt Mat Yusof" },
+              { tingkatan: "4 IBNU SINA", bilKelas: "2", banin: "17", banat: "-", bilPelajar: "17", namaGuru: "Sufla Bt Che Useng W Samaae" },
+              { tingkatan: "4 IBNU KHALDUN", bilKelas: "1", banin: "9", banat: "4", bilPelajar: "13", namaGuru: "Muhammad Aizat Bin Mohd Hassan" },
+              { tingkatan: "5 IBNU SINA", bilKelas: "2", banin: "17", banat: "1", bilPelajar: "18", namaGuru: "Nur Nadhirah Aqilah Bt Mohd Dzuhamin" },
+              { tingkatan: "5 IBNU KHALDUN", bilKelas: "1", banin: "9", banat: "1", bilPelajar: "10", namaGuru: "Nurul Nabihah Binti Alias" }
+            ],
+            quran: [
+              { tingkatan: "1 Ibnu Sina", bilPelajarTahfiz: "14", namaGuru: "Mohamad Amier bin Mohamad Bahrin" },
+              { tingkatan: "2 Ibnu Sina", bilPelajarTahfiz: "11", namaGuru: "Mohamad Irham bin Sahari" },
+              { tingkatan: "3 Ibnu Sina", bilPelajarTahfiz: "19", namaGuru: "Mohamad Fauzan bin Abdullah" },
+              { tingkatan: "4 Ibnu Sina", bilPelajarTahfiz: "21", namaGuru: "Muhammad Aizat bin Mat Hassan" },
+              { tingkatan: "5 Ibnu Sina", bilPelajarTahfiz: "15", namaGuru: "Muhammad Sholihin bin Mohd Yusoff" }
+            ],
+            support: [
+              { bil: "1.", kategori: "Pembantu Tadbir", lelaki: "-", perempuan: "1", jumlah: "1" },
+              { bil: "2.", kategori: "Pengawal Keselamatan (HT)", lelaki: "1", perempuan: "-", jumlah: "1" }
+            ]
+          },
           teachers: [
             { nama: "ASRI BIN MOHD ZAIN", jawatan: "Pengetua", kelulusan: "Master Pengajian Islam, OUM; Ijazah Sarjana Muda Usuluddin Al-Azhar; Dip.Pendidikan UUM.", opsyen: "B.Arab / Ugama" },
             { nama: "ZUWAIRI BIN AB. AZIZ", jawatan: "PK Pentadbiran", kelulusan: "Master Pengurusan Pendidikan, UUM; Ijazah Sarjana Muda Peng. Perniagaan A/Bangsa UUM; Dip.Pendidikan UUM.", opsyen: "KHB / RBT" },
@@ -879,6 +913,9 @@
     function sanitizeState(sourceState) {
       const cleaned = JSON.parse(JSON.stringify(sourceState));
       const yearData = cleaned.years?.[cleaned.activeYear];
+      if (yearData && !yearData.dataSchool) {
+        yearData.dataSchool = JSON.parse(JSON.stringify(defaultData.years["2027"].dataSchool));
+      }
       if (yearData?.roles) {
         yearData.roles = yearData.roles.map(role => {
           const jawatan = String(role.jawatan || "");
@@ -998,8 +1035,36 @@
       renderTakwim();
       renderRoles();
       renderOrgChart();
+      renderDataSchool();
       renderDuty();
       renderActivities();
+    }
+
+    function renderDataSchool() {
+      const data = state.years[state.activeYear].dataSchool;
+      const num = value => Number.parseInt(String(value || "").replace(/\D/g, ""), 10) || 0;
+      const actionCell = (collection, idx) => `
+        <td class="admin-only-table-cell border border-slate-400 px-2 py-2 text-center whitespace-nowrap">
+          <button onclick="openSchoolDataModal('${collection}', ${idx})" class="text-accent hover:underline text-xs mr-2">Edit</button>
+          <button onclick="deleteSchoolDataItem('${collection}', ${idx})" class="text-red-600 hover:underline text-xs">Padam</button>
+        </td>
+      `;
+      const academic = data.academic || [];
+      const classes = data.classes || [];
+      const quran = data.quran || [];
+      const support = data.support || [];
+      document.getElementById("academicTable").innerHTML = academic.map((r, i) => `
+        <tr><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.bil)}</td><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.kategori)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.lelaki)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.perempuan)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.jumlah)}</td>${actionCell("academic", i)}</tr>
+      `).join("") + `<tr class="font-bold bg-slate-50"><td colspan="2" class="border border-slate-400 px-2 py-2 text-center">JUMLAH</td><td class="border border-slate-400 px-2 py-2 text-center">${academic.reduce((s, r) => s + num(r.lelaki), 0)}</td><td class="border border-slate-400 px-2 py-2 text-center">${academic.reduce((s, r) => s + num(r.perempuan), 0)}</td><td class="border border-slate-400 px-2 py-2 text-center">${academic.reduce((s, r) => s + num(r.jumlah), 0)}</td><td class="admin-only-table-cell border border-slate-400"></td></tr>`;
+      document.getElementById("classesTable").innerHTML = classes.map((r, i) => `
+        <tr><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.tingkatan)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.bilKelas)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.banin)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.banat)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.bilPelajar)}</td><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.namaGuru)}</td>${actionCell("classes", i)}</tr>
+      `).join("") + `<tr class="font-bold bg-slate-50"><td colspan="4" class="border border-slate-400 px-2 py-2 text-center">JUMLAH</td><td class="border border-slate-400 px-2 py-2 text-center">${classes.reduce((s, r) => s + num(r.bilPelajar), 0)}</td><td></td><td class="admin-only-table-cell border border-slate-400"></td></tr>`;
+      document.getElementById("quranTable").innerHTML = quran.map((r, i) => `
+        <tr><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.tingkatan)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.bilPelajarTahfiz)}</td><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.namaGuru)}</td>${actionCell("quran", i)}</tr>
+      `).join("") + `<tr class="font-bold bg-slate-50"><td class="border border-slate-400 px-2 py-2 text-center">JUMLAH</td><td class="border border-slate-400 px-2 py-2 text-center">${quran.reduce((s, r) => s + num(r.bilPelajarTahfiz), 0)}</td><td></td><td class="admin-only-table-cell border border-slate-400"></td></tr>`;
+      document.getElementById("supportTable").innerHTML = support.map((r, i) => `
+        <tr><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.bil)}</td><td class="border border-slate-400 px-2 py-2">${escapeHtml(r.kategori)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.lelaki)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.perempuan)}</td><td class="border border-slate-400 px-2 py-2 text-center">${escapeHtml(r.jumlah)}</td>${actionCell("support", i)}</tr>
+      `).join("") + `<tr class="font-bold bg-slate-50"><td colspan="2" class="border border-slate-400 px-2 py-2 text-center">JUMLAH</td><td class="border border-slate-400 px-2 py-2 text-center">${support.reduce((s, r) => s + num(r.lelaki), 0)}</td><td class="border border-slate-400 px-2 py-2 text-center">${support.reduce((s, r) => s + num(r.perempuan), 0)}</td><td class="border border-slate-400 px-2 py-2 text-center">${support.reduce((s, r) => s + num(r.jumlah), 0)}</td><td class="admin-only-table-cell border border-slate-400"></td></tr>`;
     }
 
     function renderTeachers() {
@@ -1549,6 +1614,105 @@
         ]
       }
     };
+
+    const schoolDataSchemas = {
+      academic: {
+        title: "Data Staf Akademik",
+        fields: [
+          { key: "bil", label: "Bil" },
+          { key: "kategori", label: "Kategori Guru" },
+          { key: "lelaki", label: "Lelaki" },
+          { key: "perempuan", label: "Perempuan" }
+        ]
+      },
+      classes: {
+        title: "Data Pelajar & Guru Kelas",
+        fields: [
+          { key: "tingkatan", label: "Tingkatan" },
+          { key: "bilKelas", label: "Bil. Kelas" },
+          { key: "banin", label: "Banin" },
+          { key: "banat", label: "Banat" },
+          { key: "bilPelajar", label: "Bil. Pelajar" },
+          { key: "namaGuru", label: "Nama Guru Kelas" }
+        ]
+      },
+      quran: {
+        title: "Data Pelajar & Guru Al-Quran",
+        fields: [
+          { key: "tingkatan", label: "Tingkatan" },
+          { key: "bilPelajarTahfiz", label: "Bil. Pelajar Tahfiz" },
+          { key: "namaGuru", label: "Nama Guru Al-Quran" }
+        ]
+      },
+      support: {
+        title: "Data Staf Sokongan",
+        fields: [
+          { key: "bil", label: "Bil" },
+          { key: "kategori", label: "Kategori Staf" },
+          { key: "lelaki", label: "Lelaki" },
+          { key: "perempuan", label: "Perempuan" }
+        ]
+      }
+    };
+
+    function openSchoolDataModal(collection, idx = -1) {
+      const schema = schoolDataSchemas[collection];
+      const existing = idx >= 0 ? state.years[state.activeYear].dataSchool[collection][idx] : {};
+      const bodyHtml = schema.fields.map(f => `
+        <div>
+          <label class="block text-xs font-semibold text-navy-800 mb-1">${f.label}</label>
+          <input id="school_field_${f.key}" type="text" value="${escapeHtml(existing[f.key] || "")}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+        </div>
+      `).join("");
+      openModal(
+        idx >= 0 ? `Sunting ${schema.title}` : `Tambah ${schema.title}`,
+        bodyHtml,
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
+          <button onclick="saveSchoolDataItem('${collection}', ${idx})" class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold">Simpan</button>
+        `
+      );
+    }
+
+    function saveSchoolDataItem(collection, idx) {
+      const schema = schoolDataSchemas[collection];
+      const obj = {};
+      for (const f of schema.fields) {
+        const val = document.getElementById(`school_field_${f.key}`).value.trim();
+        if (!val) { showToast(`Sila lengkapkan ruangan ${f.label}.`, "error"); return; }
+        obj[f.key] = val;
+      }
+      if (collection === "academic" || collection === "support") {
+        const num = value => Number.parseInt(String(value).replace(/\D/g, ""), 10) || 0;
+        obj.jumlah = String(num(obj.lelaki) + num(obj.perempuan));
+      }
+      const list = state.years[state.activeYear].dataSchool[collection];
+      if (idx >= 0) list[idx] = obj;
+      else list.push(obj);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(idx >= 0 ? "Data berjaya dikemas kini." : "Data baharu berjaya ditambah.");
+    }
+
+    function deleteSchoolDataItem(collection, idx) {
+      openModal(
+        "Sahkan Padam",
+        `<p class="text-sm text-slate-600">Adakah anda pasti mahu memadam baris data ini?</p>`,
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
+          <button onclick="confirmDeleteSchoolData('${collection}', ${idx})" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Ya, Padam</button>
+        `
+      );
+    }
+
+    function confirmDeleteSchoolData(collection, idx) {
+      state.years[state.activeYear].dataSchool[collection].splice(idx, 1);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast("Baris data telah dipadam.");
+    }
 
     function openItemModal(collection, idx = -1) {
       const schema = schemas[collection];
