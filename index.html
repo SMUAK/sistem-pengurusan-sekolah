@@ -506,6 +506,12 @@
       signInWithEmailAndPassword,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAkHxHdIuSXz6UhzZh7q6GHKYEpx_3ocZU",
@@ -518,6 +524,8 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
+    const cloudStateDoc = doc(db, "sps", "utama");
 
     window.firebaseAuthReady = Promise.resolve(auth);
     window.firebaseAuthSignIn = (email, password) =>
@@ -526,11 +534,49 @@
     window.firebaseAuthResetPassword = email =>
       sendPasswordResetEmail(auth, email);
 
+    window.firebaseSaveCloudState = async cloudState =>
+      setDoc(cloudStateDoc, cloudState);
+
+    window.firebaseLoadCloudState = async () => {
+      const snapshot = await getDoc(cloudStateDoc);
+      if (snapshot.exists()) {
+        const cloudState = snapshot.data();
+        if (!cloudState.settings || !cloudState.years || !cloudState.activeYear) {
+          throw new Error("Format data Firestore tidak sah.");
+        }
+        window.applyCloudState(cloudState);
+        return;
+      }
+
+      const localState = window.getCurrentState();
+      await setDoc(cloudStateDoc, localState);
+      window.applyCloudState(localState);
+    };
+
     onAuthStateChanged(auth, user => {
+      window.firebaseAuthUser = user;
       if (typeof window.applyFirebaseAuthState === "function") {
         window.applyFirebaseAuthState(user);
       }
+      if (user) {
+        window.firebaseCloudReady = window.firebaseLoadCloudState()
+          .then(() => {
+            showCloudStatus("Data Firestore dimuatkan.", "success");
+          })
+          .catch(error => {
+            showCloudStatus("Data Firestore tidak dapat dimuatkan.", "error");
+            console.error("Gagal memuat data Firestore.", error);
+          });
+      } else {
+        window.firebaseCloudReady = Promise.resolve();
+      }
     });
+
+    function showCloudStatus(message, type) {
+      if (typeof window.showToast === "function") {
+        window.showToast(message, type);
+      }
+    }
   </script>
 
   <script>
@@ -538,7 +584,11 @@
     // KONFIGURASI INTEGRASI FIREBASE (Fasa 2)
     // Masukkan objek firebaseConfig anda di sini apabila bersedia untuk produksi.
     // =========================================================================
-    const FIREBASE_ENABLED = false;
+    const FIREBASE_ENABLED = true;
+    const ADMIN_EMAILS = [
+      "smuakhairiahbs@yik.edu.my",
+      "asrimohdzain@gmail.com"
+    ];
     const STORAGE_KEY = "smuak_sps_v1";
 
     // Data awal SMU(A) Khairiah Banggol Setol (Sesi 2027)
@@ -615,6 +665,20 @@
     let state = loadState();
     let isAdmin = false;
 
+    window.getCurrentState = () =>
+      JSON.parse(JSON.stringify(state));
+
+    window.applyCloudState = cloudState => {
+      state = JSON.parse(JSON.stringify(cloudState));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        showToast("Data Firestore dimuat tetapi gagal dikemas kini dalam localStorage.", "error");
+        console.error("Gagal mengemas kini localStorage daripada Firestore.", error);
+      }
+      renderAll();
+    };
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -627,9 +691,20 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        // Nota Fasa 2: Panggil setDoc(doc(db, 'sps', 'utama'), state) di sini untuk Cloud Firestore.
       } catch (e) {
         showToast("Gagal menyimpan data tempatan.", "error");
+        console.error("Gagal menyimpan data localStorage.", e);
+        return;
+      }
+
+      if (window.firebaseAuthUser && window.firebaseSaveCloudState) {
+        const cloudState = JSON.parse(JSON.stringify(state));
+        Promise.resolve(window.firebaseCloudReady)
+          .then(() => window.firebaseSaveCloudState(cloudState))
+          .catch(error => {
+            showToast("Data tempatan disimpan tetapi gagal disimpan ke Firestore.", "error");
+            console.error("Gagal menyimpan data Firestore.", error);
+          });
       }
     }
 
@@ -937,12 +1012,29 @@
       showLoginMessage("Menyemak akaun...", false);
       try {
         await window.firebaseAuthReady;
-        await window.firebaseAuthSignIn(email, password);
+        const credential = await window.firebaseAuthSignIn(email, password);
+        const signedInEmail = credential.user.email?.toLowerCase();
+        if (!signedInEmail || !ADMIN_EMAILS.includes(signedInEmail)) {
+          await window.firebaseAuthSignOut();
+          const error = new Error("Akaun ini bukan akaun pentadbir.");
+          error.code = "auth/not-admin";
+          throw error;
+        }
+        if (!credential.user.emailVerified) {
+          await window.firebaseAuthSignOut();
+          const error = new Error("E-mel admin belum disahkan.");
+          error.code = "auth/email-not-verified";
+          throw error;
+        }
         closeModal();
         showToast("Berjaya log masuk sebagai Admin.");
       } catch (error) {
         const invalidCodes = ["auth/invalid-credential", "auth/user-not-found", "auth/wrong-password", "auth/invalid-email"];
-        const message = invalidCodes.includes(error.code)
+        const message = error.code === "auth/not-admin"
+          ? "Akaun ini bukan akaun pentadbir."
+          : error.code === "auth/email-not-verified"
+            ? "E-mel admin belum disahkan. Sahkan e-mel dahulu dalam Firebase Authentication."
+          : invalidCodes.includes(error.code)
           ? "E-mel atau kata laluan tidak sah. Pastikan akaun ini wujud dalam Firebase Authentication."
           : error.code === "auth/too-many-requests"
             ? "Terlalu banyak percubaan. Sila cuba lagi kemudian."
