@@ -100,29 +100,34 @@
         <span>1. Profil Sekolah</span>
       </button>
 
+      <button data-tab="guru" onclick="showTab('guru', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z"/></svg>
+        <span>2. Senarai Guru & Opsyen</span>
+      </button>
+
       <button data-tab="takwim" onclick="showTab('takwim', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span>2. Takwim</span>
+        <span>3. Takwim</span>
       </button>
 
       <button data-tab="jawatan" onclick="showTab('jawatan', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span>3. Jawatan & Tugas</span>
+        <span>4. Jawatan & Tugas</span>
       </button>
 
       <button data-tab="bertugas" onclick="showTab('bertugas', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-        <span>4. Bertugas Mingguan</span>
+        <span>5. Bertugas Mingguan</span>
       </button>
 
       <button data-tab="aktiviti" onclick="showTab('aktiviti', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>5. Aktiviti Tahunan</span>
+        <span>6. Aktiviti Tahunan</span>
       </button>
 
       <button data-tab="tetapan" onclick="showTab('tetapan', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span>6. Tetapan</span>
+        <span>7. Tetapan</span>
       </button>
     </nav>
 
@@ -220,7 +225,12 @@
           <div id="orgChartContainer" class="py-2"></div>
         </div>
 
-        <!-- Senarai Guru & Opsyen -->
+      </section>
+
+      <!-- ===================================== -->
+      <!-- 2. SENARAI GURU & OPSYEN             -->
+      <!-- ===================================== -->
+      <section id="guru" class="section-panel hidden space-y-5">
         <div class="print-card bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
             <h3 class="text-base font-bold text-navy-900">Senarai Guru & Opsyen (<span class="yr-label">2027</span>)</h3>
@@ -234,6 +244,7 @@
                 <tr class="bg-slate-50 text-navy-800 border-b border-slate-200">
                   <th class="px-3 py-2.5 font-semibold w-12">Bil</th>
                   <th class="px-3 py-2.5 font-semibold">Nama & Jawatan</th>
+                  <th class="px-3 py-2.5 font-semibold">Kelulusan Akademik</th>
                   <th class="px-3 py-2.5 font-semibold">Opsyen</th>
                   <th class="admin-only-table-cell px-3 py-2.5 font-semibold text-right w-28">Tindakan</th>
                 </tr>
@@ -499,6 +510,19 @@
 
   <script type="module">
     import { initializeApp } from "firebase/app";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      sendPasswordResetEmail,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAkHxHdIuSXz6UhzZh7q6GHKYEpx_3ocZU",
@@ -510,6 +534,60 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const cloudStateDoc = doc(db, "sps", "utama");
+
+    window.firebaseAuthReady = Promise.resolve(auth);
+    window.firebaseAuthSignIn = (email, password) =>
+      signInWithEmailAndPassword(auth, email, password);
+    window.firebaseAuthSignOut = () => signOut(auth);
+    window.firebaseAuthResetPassword = email =>
+      sendPasswordResetEmail(auth, email);
+
+    window.firebaseSaveCloudState = async cloudState =>
+      setDoc(cloudStateDoc, cloudState);
+
+    window.firebaseLoadCloudState = async () => {
+      const snapshot = await getDoc(cloudStateDoc);
+      if (snapshot.exists()) {
+        const cloudState = snapshot.data();
+        if (!cloudState.settings || !cloudState.years || !cloudState.activeYear) {
+          throw new Error("Format data Firestore tidak sah.");
+        }
+        window.applyCloudState(cloudState);
+        return;
+      }
+
+      const localState = window.getCurrentState();
+      await setDoc(cloudStateDoc, localState);
+      window.applyCloudState(localState);
+    };
+
+    onAuthStateChanged(auth, user => {
+      window.firebaseAuthUser = user;
+      if (typeof window.applyFirebaseAuthState === "function") {
+        window.applyFirebaseAuthState(user);
+      }
+      if (user) {
+        window.firebaseCloudReady = window.firebaseLoadCloudState()
+          .then(() => {
+            showCloudStatus("Data Firestore dimuatkan.", "success");
+          })
+          .catch(error => {
+            showCloudStatus("Data Firestore tidak dapat dimuatkan.", "error");
+            console.error("Gagal memuat data Firestore.", error);
+          });
+      } else {
+        window.firebaseCloudReady = Promise.resolve();
+      }
+    });
+
+    function showCloudStatus(message, type) {
+      if (typeof window.showToast === "function") {
+        window.showToast(message, type);
+      }
+    }
   </script>
 
   <script>
@@ -517,7 +595,11 @@
     // KONFIGURASI INTEGRASI FIREBASE (Fasa 2)
     // Masukkan objek firebaseConfig anda di sini apabila bersedia untuk produksi.
     // =========================================================================
-    const FIREBASE_ENABLED = false;
+    const FIREBASE_ENABLED = true;
+    const ADMIN_EMAILS = [
+      "smuakhairiahbs@yik.edu.my",
+      "asrimohdzain@gmail.com"
+    ];
     const STORAGE_KEY = "smuak_sps_v1";
 
     // Data awal SMU(A) Khairiah Banggol Setol (Sesi 2027)
@@ -535,16 +617,30 @@
         "2027": {
           stats: { guru: 24, sokongan: 2, pelajar: 108, tahfiz: 80 },
           teachers: [
-            { nama: "ASRI BIN MOHD ZAIN", jawatan: "Pengetua", opsyen: "B.Arab / Ugama" },
-            { nama: "ZUWAIRI BIN AB. AZIZ", jawatan: "PK Pentadbiran", opsyen: "KHB / RBT" },
-            { nama: "NORAINI BT MOHAMAD", jawatan: "PK HEM", opsyen: "B.Arab / Ugama" },
-            { nama: "HASLINA BT ABD RAHMAN", jawatan: "Bendahari", opsyen: "Geografi" },
-            { nama: "MUHAMMAD HARITH BIN CHE YAACOB", jawatan: "SU MKS & SU Pentadbiran", opsyen: "Mate / Sains" },
-            { nama: "MUHAMMAD SHOLIHIN BIN MOHD YUSOFF", jawatan: "SU Tahfiz Al-Quran", opsyen: "Tahfiz" },
-            { nama: "NOR HIDAYAH BT CHE MAT", jawatan: "SU Kurikulum & Buku Pengurusan", opsyen: "Perniagaan" },
-            { nama: "NURAINA FATIHAH BT MOHD ROZLAN", jawatan: "SU HEM", opsyen: "B.Arab / Ugama" },
-            { nama: "MUHAMAD AIZAT BIN MAT HASSAN", jawatan: "SU Ko-Kurikulum & Huffaz Mart", opsyen: "Tahfiz" },
-            { nama: "ZAKARIA BIN ABDUL HALIM", jawatan: "SU Tugas Khas & Pembangunan", opsyen: "BM / Sejarah" }
+            { nama: "ASRI BIN MOHD ZAIN", jawatan: "Pengetua", kelulusan: "Master Pengajian Islam, OUM; Ijazah Sarjana Muda Usuluddin Al-Azhar; Dip.Pendidikan UUM.", opsyen: "B.Arab / Ugama" },
+            { nama: "ZUWAIRI BIN AB. AZIZ", jawatan: "PK Pentadbiran", kelulusan: "Master Pengurusan Pendidikan, UUM; Ijazah Sarjana Muda Peng. Perniagaan A/Bangsa UUM; Dip.Pendidikan UUM.", opsyen: "KHB / RBT" },
+            { nama: "NORAINI BT MOHAMAD", jawatan: "PK HEM", kelulusan: "Ijazah Sarjana Muda Usuluddin (Hadis), Al-Azhar; Dip.Pendidikan UUM.", opsyen: "B.Arab / Ugama" },
+            { nama: "HASLINA BT ABD RAHMAN", jawatan: "Bendahari", kelulusan: "Ijazah Sarjana Muda Sains Politik, UIA; Dip.Pendidikan UUM.", opsyen: "Geografi" },
+            { nama: "MUHAMMAD HARITH BIN CHE YAACOB", jawatan: "SU MKS & SU Pentadbiran", kelulusan: "Ijazah Sarjana Muda Ukur Bahan, UIA.", opsyen: "Mate / Sains" },
+            { nama: "MUHAMMAD SHOLIHIN BIN MOHD YUSOFF", jawatan: "SU Tahfiz Al-Quran", kelulusan: "Ijazah Sarjana Muda Al-Quran Wal-Qiraat, UniSHAMS; Dip. Tahfiz, KIAS; Dip.Pendidikan UPSI.", opsyen: "Tahfiz" },
+            { nama: "NOR HIDAYAH BT CHE MAT", jawatan: "SU Kurikulum & Buku Pengurusan", kelulusan: "Ijazah Sarjana Muda Pent. Perniagaan (Kewangan), UITM; Dip.Perbankan, UITM; Dip.Pendidikan OUM.", opsyen: "Perniagaan" },
+            { nama: "NURAINA FATIHAH BT MOHD ROZLAN", jawatan: "SU HEM", kelulusan: "Ijazah Sarjana Muda Pengajian Bahasa Arab, UniSZA; Dip.Pendidikan UKM.", opsyen: "B.Arab / Ugama" },
+            { nama: "MUHAMAD AIZAT BIN MAT HASSAN", jawatan: "SU Ko-Kurikulum & Huffaz Mart", kelulusan: "Ijazah Sarjana Muda Al-Quran & Al-Qiraat, UIS; Dip.Pendidikan UPSI.", opsyen: "Tahfiz" },
+            { nama: "ZAKARIA BIN ABDUL HALIM", jawatan: "SU Tugas Khas & Pembangunan", kelulusan: "Ijazah Sarjana Muda Perancangan Bandar, UM; Dip.Pendidikan UUM.", opsyen: "BM / Sejarah" },
+            { nama: "MOHAMAD FAUZAN BIN ABDULLAH", jawatan: "Ketua Warden & SU Aset/Inventori", kelulusan: "Ijazah Sarjana Muda Qiraat, Shoubra, Mesir.", opsyen: "Tahfiz" },
+            { nama: "FARAH HANIS BT SAKRI", jawatan: "SU SPM & SU Pentaksiran Pusat", kelulusan: "Master Sains (Perubatan), UITM; Ijazah Sarjana Muda Sains (Biologi), UITM; Dip.Pendidikan OUM.", opsyen: "Sains" },
+            { nama: "NUR ALINA SYAFIQAH BT SAKRI", jawatan: "SU SMU & SU Kecemerlangan SMU", kelulusan: "Ijazah Sarjana Muda Syariah Islamiah, Al-Azhar; Dip.Pendidikan OUM.", opsyen: "B.Arab / Ugama" },
+            { nama: "SUFLA BT CHE USENG W SAMAAE", jawatan: "SU Peperiksaan Dalaman & SU Maktabah", kelulusan: "Ijazah Sarjana Muda Pengajian Bahasa Arab & Kesusteraan, UIA; Dip.Pendidikan OUM.", opsyen: "B.Arab / Ugama" },
+            { nama: "NUR NADHIRAH AQILAH BT. MOHD DZUHAIMIN", jawatan: "SU Kecemerlangan SPM & SU BAKEGS", kelulusan: "Ijazah Sarjana Muda Kesusateraan Bahasa Inggeris, UPM.", opsyen: "BI" },
+            { nama: "WAN MARYAM HUSNA BT WAN MOHD. SHUKRI", jawatan: "SU Matriks Tingkatan 3 & SU Kesihatan", kelulusan: "Ijazah Sarjana Muda Sains Pentadbiran, UITM; Dip.Pendidikan OUM.", opsyen: "BI" },
+            { nama: "MUHAMMAD FAIZ B. MOHD RUSLI", jawatan: "SU PMRU & SU PAJSK", kelulusan: "Ijazah Sarjana Muda Usuluddin (Tafsir), Al-Azhar; Dip.Pendidikan UPSI.", opsyen: "Tahfiz" },
+            { nama: "MOHAMAD AMIER BIN MOHAMAD BAHRIN", jawatan: "SU Disiplin & SU Musolla", kelulusan: "Ijazah Sarjana Muda Qiraat, Shoubra, Mesir.", opsyen: "Tahfiz" },
+            { nama: "MOHAMAD IRHAM BIN SAHARI", jawatan: "SU Dakwah, SU ICT & SU SEGAK", kelulusan: "Diploma Tahfiz Al-Quran, Darul Quran MAIK.", opsyen: "Tahfiz" },
+            { nama: "NURUL NABIHAH BINTI ALIAS", jawatan: "SU Kaunseling, SU PBS/PBD & SU UASA/PASA", kelulusan: "Ijazah Sarjana Muda Keusahawanan Logistik (Perniagaan & Pengedaran), UMK.", opsyen: "Perniagaan" },
+            { nama: "ZAINAB BT ISMAIL", jawatan: "SU SPBT & SU Kantin", kelulusan: "Ijazah Sarjana Muda Syariah Islamiah, Al-Azhar; Dip.Pendidikan UUM.", opsyen: "B.Arab / Ugama" },
+            { nama: "MUHAMMAD NUR ASYRAQ BIN MOHD RUSLI", jawatan: "SU KKBA & SU Kebajikan Pelajar", kelulusan: "Ijazah Sarjana Muda Al-Quran Wal-Qiraat UniSHAMS; Dip. Tahfiz, KIAS.", opsyen: "Tahfiz" },
+            { nama: "HAFIPAH BINTI MAT YUSOF", jawatan: "SU 3K & SU Bilik Mesyuarat", kelulusan: "Sijil Tertinggi Dakwah, Maahad Dakwah Wal Imamah.", opsyen: "B.Arab / Ugama" },
+            { nama: "HASLINA BT AB HALIM", jawatan: "SU Pendaftaran & Penyelaras Tingkatan", kelulusan: "Diploma Tahfiz Al-Quran, Darul Quran JAKIM.", opsyen: "B.Arab / Ugama" }
           ],
           roles: [
             { unit: "Induk", jawatan: "Pengetua", nama: "Asri bin Mohd Zain" },
@@ -594,21 +690,65 @@
     let state = loadState();
     let isAdmin = false;
 
+    window.getCurrentState = () =>
+      JSON.parse(JSON.stringify(state));
+
+    window.applyCloudState = cloudState => {
+      state = sanitizeState(cloudState);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        showToast("Data Firestore dimuat tetapi gagal dikemas kini dalam localStorage.", "error");
+        console.error("Gagal mengemas kini localStorage daripada Firestore.", error);
+      }
+      renderAll();
+      saveState();
+    };
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultData));
+        const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultData));
+        return sanitizeState(parsed);
       } catch {
-        return JSON.parse(JSON.stringify(defaultData));
+        return sanitizeState(JSON.parse(JSON.stringify(defaultData)));
       }
     }
 
+    function sanitizeState(sourceState) {
+      const cleaned = JSON.parse(JSON.stringify(sourceState));
+      const yearData = cleaned.years?.[cleaned.activeYear];
+      if (yearData?.roles) {
+        yearData.roles = yearData.roles.map(role => {
+          const jawatan = String(role.jawatan || "");
+          const separator = jawatan.lastIndexOf(" - ");
+          return {
+            ...role,
+            jawatan: separator >= 0 ? jawatan.slice(separator + 3).trim() : jawatan.trim()
+          };
+        });
+      }
+      return cleaned;
+    }
+
     function saveState() {
+      state = sanitizeState(state);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        // Nota Fasa 2: Panggil setDoc(doc(db, 'sps', 'utama'), state) di sini untuk Cloud Firestore.
       } catch (e) {
         showToast("Gagal menyimpan data tempatan.", "error");
+        console.error("Gagal menyimpan data localStorage.", e);
+        return;
+      }
+
+      if (window.firebaseAuthUser && window.firebaseSaveCloudState) {
+        const cloudState = JSON.parse(JSON.stringify(state));
+        Promise.resolve(window.firebaseCloudReady)
+          .then(() => window.firebaseSaveCloudState(cloudState))
+          .catch(error => {
+            showToast("Data tempatan disimpan tetapi gagal disimpan ke Firestore.", "error");
+            console.error("Gagal menyimpan data Firestore.", error);
+          });
       }
     }
 
@@ -701,13 +841,14 @@
             <div class="font-semibold text-navy-900">${escapeHtml(t.nama)}</div>
             <div class="text-xs text-slate-500">${escapeHtml(t.jawatan)}</div>
           </td>
+          <td class="px-3 py-2.5 text-slate-700 whitespace-pre-line">${escapeHtml(t.kelulusan || "")}</td>
           <td class="px-3 py-2.5 text-slate-700">${escapeHtml(t.opsyen)}</td>
           <td class="admin-only-table-cell px-3 py-2.5 text-right whitespace-nowrap">
             <button onclick="openItemModal('teachers', ${i})" class="text-accent hover:underline text-xs font-medium mr-2">Edit</button>
             <button onclick="deleteItem('teachers', ${i})" class="text-red-600 hover:underline text-xs font-medium">Padam</button>
           </td>
         </tr>
-      `).join("") || `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Tiada rekod guru.</td></tr>`;
+      `).join("") || `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">Tiada rekod guru.</td></tr>`;
     }
 
     function renderTakwim() {
@@ -745,6 +886,11 @@
 
     function renderOrgChart() {
       const roles = state.years[state.activeYear].roles;
+      const customOrgChart = state.years[state.activeYear].orgChart;
+      if (customOrgChart) {
+        renderCustomOrgChart(customOrgChart);
+        return;
+      }
       const pengetua = roles.find(r => r.jawatan.toLowerCase().includes("pengetua")) || roles[0];
       const indukLain = roles.filter(r => r.unit === "Induk" && r !== pengetua);
       const units = ["Pentadbiran", "Kurikulum", "Tahfiz", "HEM", "Ko-Kurikulum"];
@@ -787,6 +933,59 @@
           <div class="org-connector-v"></div>
           <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-1">
             ${unitCards}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCustomOrgChart(chart) {
+      const indukCards = (chart.induk || []).map(p => `
+        <div class="bg-white border-2 border-navy-800 rounded-xl px-5 py-2.5 text-center shadow-sm min-w-[170px]">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-900">${escapeHtml(p.jawatan)}</div>
+          ${p.nama ? `<div class="text-xs text-slate-700 mt-1">${escapeHtml(p.nama)}</div>` : ""}
+        </div>
+      `).join("");
+
+      const branchCards = (chart.branches || []).map(branch => `
+        <div class="flex-1 min-w-[280px] max-w-[620px]">
+          <div class="bg-navy-900 text-white rounded-xl px-5 py-3 text-center shadow-md">
+            <div class="text-[10px] uppercase tracking-widest text-slate-300 font-semibold">${escapeHtml(branch.jawatan)}</div>
+            <div class="text-sm font-bold mt-0.5">${escapeHtml(branch.nama)}</div>
+          </div>
+          <div class="org-connector-v"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+            ${(branch.units || []).map(unit => `
+              <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-navy-900 rounded-xl p-3">
+                <h4 class="text-[10px] font-bold uppercase tracking-wider text-navy-900 mb-2">${escapeHtml(unit.title)}</h4>
+                <ul class="space-y-1.5">
+                  ${(unit.items || []).map(item => `
+                    <li class="text-[10px] bg-white border border-slate-100 rounded-lg px-2 py-1.5">
+                      <div class="font-semibold text-accent">${escapeHtml(item.jawatan)}</div>
+                      <div class="text-slate-700">${escapeHtml(item.nama)}</div>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("orgChartContainer").innerHTML = `
+        <div class="flex flex-col items-center">
+          ${chart.pengetua ? `
+            <div class="bg-navy-900 text-white rounded-xl px-6 py-3 text-center shadow-md min-w-[220px]">
+              <div class="text-[10px] uppercase tracking-widest text-slate-300 font-semibold">${escapeHtml(chart.pengetua.jawatan)}</div>
+              <div class="text-sm font-bold mt-0.5">${escapeHtml(chart.pengetua.nama)}</div>
+            </div>
+          ` : ""}
+          <div class="org-connector-v"></div>
+          <div class="w-full max-w-2xl border-t-2 border-navy-900 pt-3 flex flex-wrap justify-center gap-3">
+            ${indukCards}
+          </div>
+          <div class="org-connector-v"></div>
+          <div class="w-full flex flex-col xl:flex-row items-start justify-center gap-5">
+            ${branchCards}
           </div>
         </div>
       `;
@@ -853,26 +1052,136 @@
 
     function openLoginModal() {
       openModal(
-        "Log Masuk Admin (Firebase Auth)",
+        "Log Masuk Admin",
         `
-          <div>
-            <label class="block text-xs font-semibold text-navy-800 mb-1">E-mel Admin</label>
-            <input id="loginEmail" type="email" value="admin@smuak.edu.my" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+          <div class="text-center mb-4">
+            <img src="Logo SMUAK.png" alt="Logo SMUAK" class="w-20 h-20 mx-auto mb-3 object-contain" />
+            <p class="text-[11px] font-bold tracking-[0.18em] text-navy-800 uppercase">SMU(A) Khairiah Banggol Setol</p>
+            <h4 class="text-xl font-bold text-navy-900 mt-2">Log Masuk</h4>
+            <p class="text-xs text-slate-500 mt-1">Sistem Pengurusan Sekolah</p>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-navy-800 mb-1">Kata Laluan</label>
-            <input id="loginPass" type="password" value="admin2027" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+            <label for="loginEmail" class="block text-xs font-semibold text-navy-800 mb-1">E-mel Admin</label>
+            <input id="loginEmail" type="email" autocomplete="username" placeholder="admin@smuak.edu.my" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
           </div>
-          <p class="text-[11px] text-slate-500">Mod prototaip tempatan aktif. Klik <strong>Log Masuk</strong> untuk menguji semua fungsi Admin sebelum menyambung kunci Firebase sebenar.</p>
+          <div>
+            <label for="loginPass" class="block text-xs font-semibold text-navy-800 mb-1">Kata Laluan</label>
+            <div class="relative">
+              <input id="loginPass" type="password" autocomplete="current-password" placeholder="Kata laluan" class="w-full px-3 py-2.5 pr-10 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" />
+              <button type="button" onclick="toggleLoginPassword()" class="absolute inset-y-0 right-0 px-3 text-slate-500 hover:text-navy-800" aria-label="Papar kata laluan">
+                <svg id="loginEyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="text-right">
+            <button type="button" onclick="resetAdminPassword()" class="text-xs font-semibold text-navy-800 hover:text-accent">Lupa Kata Laluan?</button>
+          </div>
+          <p id="loginMessage" class="hidden text-xs text-red-600"></p>
+          <p class="text-[11px] text-slate-500">Hanya e-mel yang didaftarkan dalam Firebase Authentication boleh log masuk.</p>
         `,
         `
           <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
-          <button onclick="loginAdmin()" class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold">Log Masuk</button>
+          <button id="loginSubmitBtn" onclick="loginAdmin()" class="px-5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">Log Masuk</button>
         `
       );
     }
 
-    function loginAdmin() {
+    function toggleLoginPassword() {
+      const input = document.getElementById("loginPass");
+      if (!input) return;
+      const showing = input.type === "text";
+      input.type = showing ? "password" : "text";
+      const button = input.nextElementSibling;
+      if (button) button.setAttribute("aria-label", showing ? "Papar kata laluan" : "Sembunyikan kata laluan");
+    }
+
+    function showLoginMessage(message, isError = true) {
+      const el = document.getElementById("loginMessage");
+      if (!el) return;
+      el.textContent = message;
+      el.className = isError ? "text-xs text-red-600" : "text-xs text-emerald-700";
+    }
+
+    async function loginAdmin() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPass").value;
+      const button = document.getElementById("loginSubmitBtn");
+      if (!email || !password) {
+        showLoginMessage("Sila masukkan e-mel dan kata laluan.");
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Menyemak...";
+      showLoginMessage("Menyemak akaun...", false);
+      try {
+        await window.firebaseAuthReady;
+        const credential = await window.firebaseAuthSignIn(email, password);
+        const signedInEmail = credential.user.email?.toLowerCase();
+        if (!signedInEmail || !ADMIN_EMAILS.includes(signedInEmail)) {
+          await window.firebaseAuthSignOut();
+          const error = new Error("Akaun ini bukan akaun pentadbir.");
+          error.code = "auth/not-admin";
+          throw error;
+        }
+        if (!credential.user.emailVerified) {
+          await window.firebaseAuthSignOut();
+          const error = new Error("E-mel admin belum disahkan.");
+          error.code = "auth/email-not-verified";
+          throw error;
+        }
+        closeModal();
+        showToast("Berjaya log masuk sebagai Admin.");
+      } catch (error) {
+        const invalidCodes = ["auth/invalid-credential", "auth/user-not-found", "auth/wrong-password", "auth/invalid-email"];
+        const message = error.code === "auth/not-admin"
+          ? "Akaun ini bukan akaun pentadbir."
+          : error.code === "auth/email-not-verified"
+            ? "E-mel admin belum disahkan. Sahkan e-mel dahulu dalam Firebase Authentication."
+          : invalidCodes.includes(error.code)
+          ? "E-mel atau kata laluan tidak sah. Pastikan akaun ini wujud dalam Firebase Authentication."
+          : error.code === "auth/too-many-requests"
+            ? "Terlalu banyak percubaan. Sila cuba lagi kemudian."
+            : "Log masuk gagal. Semak sambungan internet dan cuba lagi.";
+        showLoginMessage(message);
+        console.error("Log masuk Firebase Authentication gagal.", error);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Log Masuk";
+      }
+    }
+
+    async function resetAdminPassword() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      if (!email) {
+        showLoginMessage("Masukkan e-mel dahulu untuk meminta pautan tetapan semula.");
+        return;
+      }
+      try {
+        await window.firebaseAuthReady;
+        await window.firebaseAuthResetPassword(email);
+        showLoginMessage("Jika e-mel itu berdaftar, pautan tetapan semula telah dihantar. Semak peti masuk dan folder spam.", false);
+      } catch (error) {
+        if (error.code === "auth/user-not-found" || error.code === "auth/invalid-email") {
+          showLoginMessage("Jika e-mel itu berdaftar, pautan tetapan semula telah dihantar. Semak peti masuk dan folder spam.", false);
+        } else {
+          showLoginMessage("Pautan tetapan semula tidak dapat dihantar.");
+          console.error("Permintaan tetapan semula kata laluan gagal.", error);
+        }
+      }
+    }
+
+    function applyFirebaseAuthState(user) {
+      if (!user) {
+        isAdmin = false;
+        document.body.classList.remove("is-admin");
+        document.getElementById("loginBtn").classList.remove("hidden");
+        document.getElementById("guestNotice").classList.remove("hidden");
+        document.getElementById("authStatusText").textContent = "Mod Paparan (Awam)";
+        const badge = document.getElementById("authBadge");
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300";
+        badge.querySelector("span").className = "w-2 h-2 rounded-full bg-slate-400";
+        return;
+      }
       isAdmin = true;
       document.body.classList.add("is-admin");
       document.getElementById("loginBtn").classList.add("hidden");
@@ -881,19 +1190,19 @@
       const badge = document.getElementById("authBadge");
       badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-900/60 text-emerald-300 border border-emerald-500/30";
       badge.querySelector("span").className = "w-2 h-2 rounded-full bg-emerald-400";
-      closeModal();
-      showToast("Berjaya log masuk sebagai Admin.");
     }
 
-    function logoutAdmin() {
-      isAdmin = false;
-      document.body.classList.remove("is-admin");
-      document.getElementById("loginBtn").classList.remove("hidden");
-      document.getElementById("guestNotice").classList.remove("hidden");
-      document.getElementById("authStatusText").textContent = "Mod Paparan (Awam)";
-      const badge = document.getElementById("authBadge");
-      badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300";
-      badge.querySelector("span").className = "w-2 h-2 rounded-full bg-slate-400";
+    window.applyFirebaseAuthState = applyFirebaseAuthState;
+
+    async function logoutAdmin() {
+      try {
+        await window.firebaseAuthReady;
+        await window.firebaseAuthSignOut();
+      } catch (error) {
+        showToast("Log keluar gagal. Cuba lagi.", "error");
+        console.error("Log keluar Firebase Authentication gagal.", error);
+        return;
+      }
       showToast("Anda telah log keluar daripada Mod Admin.", "info");
     }
 
@@ -906,6 +1215,7 @@
         fields: [
           { key: "nama", label: "Nama Penuh", type: "text" },
           { key: "jawatan", label: "Jawatan", type: "text" },
+          { key: "kelulusan", label: "Kelulusan Akademik", type: "text" },
           { key: "opsyen", label: "Opsyen", type: "text" }
         ]
       },
@@ -1114,7 +1424,7 @@
         try {
           const parsed = JSON.parse(ev.target.result);
           if (!parsed.years || !parsed.settings) throw new Error("Format tidak sah");
-          state = parsed;
+          state = sanitizeState(parsed);
           saveState();
           renderAll();
           showToast("Fail sandaran JSON berjaya diimport.");
@@ -1136,9 +1446,10 @@
 
     // Mula aplikasi
     window.onload = function () {
+      state = sanitizeState(state);
+      saveState();
       renderAll();
     };
   </script>
 </body>
 </html>
-
