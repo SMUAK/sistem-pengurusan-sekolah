@@ -763,25 +763,29 @@
       return cleaned;
     }
 
-    function saveState() {
+    async function saveState() {
       state = sanitizeState(state);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         showToast("Gagal menyimpan data tempatan.", "error");
         console.error("Gagal menyimpan data localStorage.", e);
-        return;
+        return { cloudSaved: false };
       }
 
+      let cloudSaved = true;
       if (window.firebaseAuthUser && window.firebaseSaveCloudState) {
         const cloudState = JSON.parse(JSON.stringify(state));
-        Promise.resolve(window.firebaseCloudReady)
-          .then(() => window.firebaseSaveCloudState(cloudState))
-          .catch(error => {
-            showToast("Data tempatan disimpan tetapi gagal disimpan ke Firestore.", "error");
-            console.error("Gagal menyimpan data Firestore.", error);
-          });
+        try {
+          await Promise.resolve(window.firebaseCloudReady);
+          await window.firebaseSaveCloudState(cloudState);
+        } catch (error) {
+          cloudSaved = false;
+          showToast("Data tempatan disimpan tetapi gagal disimpan ke Firestore.", "error");
+          console.error("Gagal menyimpan data Firestore.", error);
+        }
       }
+      return { cloudSaved };
     }
 
     // Toast Notification (menggantikan alert)
@@ -1496,20 +1500,73 @@
       showToast("Fail sandaran JSON berjaya dimuat turun.");
     }
 
-    function importJSON(e) {
+    function detectImportSection(fileName) {
+      const name = fileName.toLowerCase();
+      if (name.includes("sandaran") || name.includes("export") || name.includes("backup")) return "full";
+      if (name.includes("guru-bertugas") || name.includes("bertugas") || name.includes("duty")) return "duty";
+      if (name.includes("guru-opsyen") || name.includes("guru") || name.includes("teacher")) return "teachers";
+      if (name.includes("jawatan-tugas") || name.includes("jawatan") || name.includes("roles")) return "roles";
+      if (name.includes("aktiviti-tahunan") || name.includes("aktiviti") || name.includes("activities")) return "activities";
+      if (name.includes("takwim") || name.includes("calendar")) return "takwim";
+      if (name.includes("carta") || name.includes("organisasi") || name.includes("orgchart")) return "orgChart";
+      if (name.includes("statistik") || name.includes("stats")) return "stats";
+      if (name.includes("tetapan") || name.includes("settings")) return "settings";
+      return "full";
+    }
+
+    function getSourceYear(parsed) {
+      if (!parsed?.years) return null;
+      const preferred = parsed.activeYear || state.activeYear;
+      if (parsed.years[preferred]) return parsed.years[preferred];
+      const firstYear = Object.keys(parsed.years)[0];
+      return firstYear ? parsed.years[firstYear] : null;
+    }
+
+    function mergeImportedSection(parsed, section) {
+      if (section === "full") {
+        if (!parsed.years || !parsed.settings) {
+          throw new Error("Format JSON penuh tidak sah.");
+        }
+        state = sanitizeState(parsed);
+        return;
+      }
+      if (section === "settings") {
+        if (!parsed.settings) throw new Error("JSON tidak mengandungi tetapan sekolah.");
+        state.settings = parsed.settings;
+        return;
+      }
+      const sourceYear = getSourceYear(parsed);
+      if (!sourceYear || !Object.prototype.hasOwnProperty.call(sourceYear, section)) {
+        throw new Error(`JSON tidak mengandungi bahagian ${section}.`);
+      }
+      if (!state.years[state.activeYear]) {
+        throw new Error("Tahun aktif tidak sah.");
+      }
+      state.years[state.activeYear][section] =
+        JSON.parse(JSON.stringify(sourceYear[section]));
+    }
+
+    async function importJSON(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = async ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (!parsed.years || !parsed.settings) throw new Error("Format tidak sah");
-          state = sanitizeState(parsed);
-          saveState();
+          const section = detectImportSection(file.name);
+          mergeImportedSection(parsed, section);
+          const saveResult = await saveState();
           renderAll();
-          showToast("Fail sandaran JSON berjaya diimport.");
-        } catch {
-          showToast("Fail JSON tidak sah atau rosak.", "error");
+          if (saveResult.cloudSaved) {
+            showToast(section === "full"
+              ? "Fail sandaran JSON berjaya diimport."
+              : `Bahagian ${section} berjaya diimport.`);
+          } else {
+            showToast("JSON diimport tempatan, tetapi Firestore gagal disimpan.", "error");
+          }
+        } catch (error) {
+          showToast(error.message || "Fail JSON tidak sah atau rosak.", "error");
+          console.error("Import JSON gagal.", error);
         }
       };
       reader.readAsText(file);
