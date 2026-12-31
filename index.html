@@ -694,7 +694,7 @@
       JSON.parse(JSON.stringify(state));
 
     window.applyCloudState = cloudState => {
-      state = JSON.parse(JSON.stringify(cloudState));
+      state = sanitizeState(cloudState);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (error) {
@@ -702,18 +702,37 @@
         console.error("Gagal mengemas kini localStorage daripada Firestore.", error);
       }
       renderAll();
+      saveState();
     };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultData));
+        const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultData));
+        return sanitizeState(parsed);
       } catch {
-        return JSON.parse(JSON.stringify(defaultData));
+        return sanitizeState(JSON.parse(JSON.stringify(defaultData)));
       }
     }
 
+    function sanitizeState(sourceState) {
+      const cleaned = JSON.parse(JSON.stringify(sourceState));
+      const yearData = cleaned.years?.[cleaned.activeYear];
+      if (yearData?.roles) {
+        yearData.roles = yearData.roles.map(role => {
+          const jawatan = String(role.jawatan || "");
+          const separator = jawatan.lastIndexOf(" - ");
+          return {
+            ...role,
+            jawatan: separator >= 0 ? jawatan.slice(separator + 3).trim() : jawatan.trim()
+          };
+        });
+      }
+      return cleaned;
+    }
+
     function saveState() {
+      state = sanitizeState(state);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -1405,7 +1424,7 @@
         try {
           const parsed = JSON.parse(ev.target.result);
           if (!parsed.years || !parsed.settings) throw new Error("Format tidak sah");
-          state = parsed;
+          state = sanitizeState(parsed);
           saveState();
           renderAll();
           showToast("Fail sandaran JSON berjaya diimport.");
@@ -1427,6 +1446,8 @@
 
     // Mula aplikasi
     window.onload = function () {
+      state = sanitizeState(state);
+      saveState();
       renderAll();
     };
   </script>
