@@ -129,8 +129,11 @@
     <div class="p-4">
       <div class="bg-navy-800 border border-white/10 rounded-xl p-4 text-center">
         <img id="sidebarSchoolLogo" src="Logo SMUAK.png" alt="Logo Sekolah" class="w-14 h-14 mx-auto mb-2 object-contain" />
-        <h1 id="sidebarSchoolName" class="text-sm font-bold leading-snug text-white">SMU(A) Khairiah Banggol Setol</h1>
-        <p class="text-[11px] text-slate-400 mt-1">Sistem Pengurusan Sekolah</p>
+        <h1 id="sidebarSchoolName" class="text-sm font-bold leading-snug text-white">
+          <span class="block">SMU(A) Khairiah</span>
+          <span class="block">Banggol Setol</span>
+        </h1>
+        <p class="text-[11px] text-yellow-400 mt-1">Sistem Pengurusan Sekolah</p>
       </div>
     </div>
 
@@ -202,6 +205,18 @@
         <div>
           <h2 class="text-sm sm:text-base font-bold tracking-wide">SISTEM PENGURUSAN SEKOLAH</h2>
           <p id="topbarAddress" class="text-[11px] sm:text-xs text-slate-400">17070 Pasir Mas, Kelantan</p>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-2 text-sm font-medium">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span id="headerDateDesktop"></span>
+      </div>
+
+      <div class="flex lg:hidden order-3 w-full justify-center">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-2 text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span id="headerDateMobile"></span>
         </div>
       </div>
 
@@ -1037,9 +1052,8 @@
       document.querySelectorAll(".yr-label").forEach(el => el.textContent = yr);
 
       // Maklumat Sekolah
-      document.getElementById("sidebarSchoolName").textContent = state.settings.name;
       document.getElementById("sidebarSchoolLogo").src = SCHOOL_LOGO_DATA_URI;
-      document.getElementById("topbarAddress").textContent = state.settings.address;
+      document.getElementById("topbarAddress").textContent = `${state.settings.name}, ${state.settings.address}`;
       document.getElementById("printSchoolName").textContent = state.settings.name;
       document.getElementById("printSchoolMeta").textContent = `${state.settings.address} | Tel: ${state.settings.phone} | E-mel: ${state.settings.email}`;
       document.getElementById("profileSchoolName").textContent = state.settings.name;
@@ -1955,11 +1969,24 @@
         .replace(/"/g, "&quot;");
     }
 
+    function updateHeaderDate() {
+      const dateText = new Intl.DateTimeFormat("ms-MY", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(new Date());
+      document.getElementById("headerDateDesktop").textContent = dateText;
+      document.getElementById("headerDateMobile").textContent = dateText;
+    }
+
     // Mula aplikasi
     window.onload = function () {
       state = sanitizeState(state);
       saveState();
       renderAll();
+      updateHeaderDate();
+      setInterval(updateHeaderDate, 60000);
     };
   </script>
 </body>
