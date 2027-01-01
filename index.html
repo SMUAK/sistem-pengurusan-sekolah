@@ -345,7 +345,7 @@
                 <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
                 <input id="searchProfile" oninput="renderOrgChart()" type="search" placeholder="Pencarian Pintar" class="w-44 sm:w-52 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent" />
               </div>
-              <button onclick="printSection('carta')" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-medium transition">
+              <button onclick="printCartaTwoPages()" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-medium transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 <span>CETAK</span>
               </button>
@@ -1072,6 +1072,150 @@
         document.body.classList.remove("print-carta-active");
         section.classList.remove("print-current");
         cartaPageStyle?.remove();
+      };
+      window.addEventListener("afterprint", cleanup, { once: true });
+      window.print();
+      setTimeout(cleanup, 1000);
+    }
+
+    function buildCartaPrintPage(chart, branch, pageTitle) {
+      const pengetua = chart.pengetua;
+      const units = branch.units || [];
+      const unitCards = units.map(unit => `
+        <div class="carta-print-unit">
+          <h4>${escapeHtml(unit.title)}</h4>
+          ${(unit.items || []).map(item => `
+            <div class="carta-print-item">
+              <div class="carta-print-position">${escapeHtml(item.jawatan)}</div>
+              <div>${escapeHtml(item.nama)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+      return `
+        <div class="carta-print-page">
+          <div class="carta-print-page-title">${escapeHtml(pageTitle)}</div>
+          ${pengetua ? `
+            <div class="carta-print-top">
+              <div class="carta-print-label">${escapeHtml(pengetua.jawatan)}</div>
+              <div class="carta-print-name">${escapeHtml(pengetua.nama)}</div>
+            </div>
+          ` : ""}
+          <div class="carta-print-connector"></div>
+          <div class="carta-print-top carta-print-branch">
+            <div class="carta-print-label">${escapeHtml(branch.jawatan)}</div>
+            <div class="carta-print-name">${escapeHtml(branch.nama)}</div>
+          </div>
+          <div class="carta-print-connector"></div>
+          <div class="carta-print-unit-grid">${unitCards}</div>
+        </div>
+      `;
+    }
+
+    function printCartaTwoPages() {
+      const chart = state.years[state.activeYear].orgChart;
+      if (!chart) {
+        showToast("Carta khusus tidak tersedia untuk cetakan dua halaman.", "error");
+        return;
+      }
+      const branches = chart.branches || [];
+      const pentadbiran = branches.find(b => /PK\s*Pentadbiran/i.test(`${b.jawatan || ""} ${b.nama || ""}`));
+      const hem = branches.find(b => /PK\s*HEM/i.test(`${b.jawatan || ""} ${b.nama || ""}`));
+      if (!pentadbiran || !hem) {
+        showToast("Bahagian PK Pentadbiran atau PK HEM tidak ditemui.", "error");
+        return;
+      }
+      const container = document.getElementById("orgChartContainer");
+      const originalHtml = container.innerHTML;
+      container.innerHTML =
+        buildCartaPrintPage(chart, pentadbiran, "PK Pentadbiran") +
+        buildCartaPrintPage(chart, hem, "PK HEM");
+
+      const section = document.getElementById("carta");
+      document.querySelectorAll(".section-panel").forEach(el => el.classList.remove("print-current"));
+      section.classList.add("print-current");
+      document.body.classList.add("print-section-active", "print-carta-two-pages");
+      const pageStyle = document.createElement("style");
+      pageStyle.id = "cartaTwoPageStyle";
+      pageStyle.textContent = `
+        @page { size: A4 portrait; margin: 8mm; }
+        body.print-carta-two-pages #carta { zoom: 1; width: 100%; min-height: auto; display: block !important; }
+        body.print-carta-two-pages #carta .print-card { padding: 8mm !important; margin: 0 !important; width: 100%; }
+        body.print-carta-two-pages #orgChartContainer { width: 100%; }
+        body.print-carta-two-pages .carta-print-page {
+          width: 133.333%;
+          margin-left: -16.667%;
+          zoom: 0.75;
+          min-height: 265mm;
+          padding: 4mm;
+          page-break-after: always;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        body.print-carta-two-pages .carta-print-page:last-child { page-break-after: auto; }
+        body.print-carta-two-pages .carta-print-page-title {
+          font-size: 16pt;
+          font-weight: 700;
+          color: #0a1628;
+          margin-bottom: 4mm;
+          text-align: center;
+        }
+        body.print-carta-two-pages .carta-print-top {
+          width: 78mm;
+          border: 2px solid #0a1628;
+          border-radius: 3mm;
+          padding: 3mm;
+          text-align: center;
+          background: #0a1628;
+          color: #fff;
+        }
+        body.print-carta-two-pages .carta-print-branch { background: #fff; color: #0a1628; }
+        body.print-carta-two-pages .carta-print-label { font-size: 8pt; font-weight: 700; text-transform: uppercase; }
+        body.print-carta-two-pages .carta-print-name { font-size: 10pt; font-weight: 700; margin-top: 1mm; }
+        body.print-carta-two-pages .carta-print-connector { width: 1mm; height: 8mm; background: #0a1628; }
+        body.print-carta-two-pages .carta-print-unit-grid {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 3mm;
+          align-items: start;
+        }
+        body.print-carta-two-pages .carta-print-unit {
+          border: 1px solid #94a3b8;
+          border-top: 4px solid #0a1628;
+          border-radius: 2mm;
+          padding: 2mm;
+          background: #f8fafc;
+        }
+        body.print-carta-two-pages .carta-print-unit h4 {
+          font-size: 8pt;
+          font-weight: 700;
+          text-align: center;
+          color: #0a1628;
+          margin-bottom: 2mm;
+        }
+        body.print-carta-two-pages .carta-print-item {
+          background: #fff;
+          border: 1px solid #e2e8f0;
+          border-radius: 1.5mm;
+          padding: 1.5mm;
+          margin-bottom: 1.5mm;
+          font-size: 7pt;
+          line-height: 1.15;
+        }
+        body.print-carta-two-pages .carta-print-position {
+          color: #0369a1;
+          font-weight: 700;
+        }
+      `;
+      document.head.appendChild(pageStyle);
+
+      const cleanup = () => {
+        container.innerHTML = originalHtml;
+        document.body.classList.remove("print-section-active", "print-carta-two-pages");
+        section.classList.remove("print-current");
+        pageStyle.remove();
       };
       window.addEventListener("afterprint", cleanup, { once: true });
       window.print();
