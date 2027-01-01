@@ -117,20 +117,28 @@
       body.print-carta-active #carta {
         zoom: 0.55;
         width: 181.818%;
+        min-height: 500mm;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
         margin-left: auto;
         margin-right: auto;
       }
       body.print-carta-active #carta .print-card {
         padding: 6px !important;
-        margin: 0 !important;
+        margin: auto !important;
         width: 100%;
         margin-left: auto !important;
         margin-right: auto !important;
       }
       body.print-carta-active #orgChartContainer,
       body.print-carta-active #orgChartContainer > div {
+        width: 100%;
         margin-left: auto;
         margin-right: auto;
+      }
+      body.print-carta-active #orgChartContainer > div > div {
+        width: 100%;
       }
       body.print-carta-active #carta .print-header {
         margin-bottom: 6px !important;
