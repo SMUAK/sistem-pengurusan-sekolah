@@ -115,8 +115,8 @@
       .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
       .print-header { display: block !important; text-align: center; margin-bottom: 16px; border-bottom: 2px solid #0a1628; padding-bottom: 10px; }
       body.print-carta-active #carta {
-        zoom: 0.35;
-        width: 285.714%;
+        zoom: 0.55;
+        width: 181.818%;
       }
       body.print-carta-active #carta .print-card {
         padding: 6px !important;
@@ -125,9 +125,6 @@
       body.print-carta-active #carta .print-header {
         margin-bottom: 6px !important;
         padding-bottom: 4px !important;
-      }
-      body.print-carta-active #carta {
-        page: carta;
       }
       body.print-carta-active #orgChartContainer .xl\:flex-row {
         flex-direction: row !important;
@@ -1049,7 +1046,7 @@
         document.body.classList.add("print-carta-active");
         cartaPageStyle = document.createElement("style");
         cartaPageStyle.id = "cartaPrintPageStyle";
-        cartaPageStyle.textContent = "@page carta { size: A4 landscape; margin: 6mm; }";
+        cartaPageStyle.textContent = "@page { size: A4 landscape; margin: 6mm; }";
         document.head.appendChild(cartaPageStyle);
       }
       const cleanup = () => {
