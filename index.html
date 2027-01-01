@@ -1143,15 +1143,22 @@
         body.print-carta-two-pages #carta .print-card { padding: 8mm !important; margin: 0 !important; width: 100%; }
         body.print-carta-two-pages #orgChartContainer { width: 100%; }
         body.print-carta-two-pages .carta-print-page {
-          width: 133.333%;
-          margin-left: -16.667%;
-          zoom: 0.75;
+          width: 86.956%;
+          margin-left: 0;
+          zoom: 1.15;
           min-height: 265mm;
           padding: 4mm;
           page-break-after: always;
           display: flex;
           flex-direction: column;
           align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+        }
+        body.print-carta-two-pages .carta-print-page:nth-child(2) {
+          width: 74.074%;
+          margin-left: 0;
+          zoom: 1.35;
         }
         body.print-carta-two-pages .carta-print-page:last-child { page-break-after: auto; }
         body.print-carta-two-pages .carta-print-page-title {
