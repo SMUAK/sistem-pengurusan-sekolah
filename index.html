@@ -611,7 +611,7 @@
 
           <!-- Borang Tetapan Admin -->
           <div class="admin-only-block mt-2">
-            <div class="grid grid-cols-1 xl:grid-cols-[1fr_1.35fr_1fr] gap-4">
+            <div class="grid grid-cols-1 xl:grid-cols-[1fr_1.35fr] gap-4">
               <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
                 <div class="flex items-center gap-3 mb-4">
                   <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold">J</div>
@@ -664,24 +664,6 @@
                 </div>
               </div>
 
-              <div class="rounded-xl border border-slate-200 p-4">
-                <div class="flex items-center gap-3 mb-4">
-                  <div class="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold">L</div>
-                  <div>
-                    <h4 class="text-sm font-bold text-navy-900">Kemaskini Logo Sekolah</h4>
-                    <p class="text-[11px] text-slate-500">PNG, JPG atau WEBP, maksimum 1 MB</p>
-                  </div>
-                </div>
-                <div class="h-28 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center mb-3 overflow-hidden">
-                  <img id="settingsLogoPreview" src="Logo SMUAK.png" alt="Pratonton Logo Sekolah" class="max-h-24 max-w-40 object-contain" />
-                </div>
-                <p class="text-xs text-slate-600 mb-3">Logo baharu akan dipaparkan pada sidebar. Logo asal boleh dipulihkan dengan butang “Set Asal”.</p>
-                <label class="w-full px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium cursor-pointer transition flex justify-center">
-                  Pilih Fail Logo
-                  <input id="logoFileInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" onchange="uploadSchoolLogo(event)" class="hidden" />
-                </label>
-                <button onclick="resetSchoolLogo()" class="w-full mt-2 px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-medium transition">Set Asal</button>
-              </div>
             </div>
           </div>
         </div>
@@ -1053,8 +1035,7 @@
 
       // Maklumat Sekolah
       document.getElementById("sidebarSchoolName").textContent = state.settings.name;
-      document.getElementById("sidebarSchoolLogo").src = state.settings.logo || "Logo SMUAK.png";
-      document.getElementById("settingsLogoPreview").src = state.settings.logo || "Logo SMUAK.png";
+      document.getElementById("sidebarSchoolLogo").src = "Logo SMUAK.png";
       document.getElementById("topbarAddress").textContent = state.settings.address;
       document.getElementById("printSchoolName").textContent = state.settings.name;
       document.getElementById("printSchoolMeta").textContent = `${state.settings.address} | Tel: ${state.settings.phone} | E-mel: ${state.settings.email}`;
@@ -1845,38 +1826,6 @@
       saveState();
       renderAll();
       showToast("Maklumat sekolah berjaya disimpan.");
-    }
-
-    function uploadSchoolLogo(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-        showToast("Format logo tidak disokong. Gunakan PNG, JPG atau WEBP.", "error");
-        e.target.value = "";
-        return;
-      }
-      if (file.size > 1024 * 1024) {
-        showToast("Saiz logo melebihi 1 MB.", "error");
-        e.target.value = "";
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = ev => {
-        state.settings.logo = ev.target.result;
-        saveState();
-        renderAll();
-        showToast("Logo sekolah berjaya dikemas kini.");
-      };
-      reader.onerror = () => showToast("Gagal membaca fail logo.", "error");
-      reader.readAsDataURL(file);
-      e.target.value = "";
-    }
-
-    function resetSchoolLogo() {
-      state.settings.logo = "Logo SMUAK.png";
-      saveState();
-      renderAll();
-      showToast("Logo asal sekolah telah dipulihkan.");
     }
 
     function openCloneYearModal() {
