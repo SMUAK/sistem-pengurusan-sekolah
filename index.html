@@ -1418,7 +1418,7 @@
           "Cuti Persekutuan", "Cuti Kelantan"]
           .includes(String(t.kategori || "").trim());
       document.getElementById("takwimTable").innerHTML = filtered.map(t => `
-        <tr class="${publicHoliday(t) ? "takwim-public-holiday" : schoolDay(t) ? "takwim-school-day" : holiday(t) ? "takwim-holiday" : "hover:bg-slate-50"}">
+        <tr class="${holiday(t) ? "takwim-holiday" : schoolDay(t) ? "takwim-school-day" : publicHoliday(t) ? "takwim-public-holiday" : "hover:bg-slate-50"}">
           <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-navy-800">${escapeHtml(t.kategori)}</span></td>
           <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(t.perkara)}</td>
           <td class="px-3 py-2.5 text-slate-600">${escapeHtml(t.tarikh)}</td>
