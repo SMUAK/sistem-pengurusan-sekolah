@@ -186,7 +186,7 @@
     <nav class="flex-1 px-3 space-y-1.5 overflow-y-auto">
       <button data-tab="profil" onclick="showTab('profil', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium bg-accent text-white transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        <span>UTAMA</span>
+        <span>Utama</span>
       </button>
 
       <button data-tab="carta" onclick="showTab('carta', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
@@ -201,7 +201,7 @@
 
       <button data-tab="data-sekolah" onclick="showTab('data-sekolah', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19h16M4 15h16M4 11h16M4 7h16M7 3h10M7 21h10"/></svg>
-        <span>DATA SEKOLAH</span>
+        <span>Data Sekolah</span>
       </button>
 
       <button data-tab="takwim" onclick="showTab('takwim', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-700 hover:text-white transition">
@@ -272,11 +272,6 @@
           <select id="yearSelect" onchange="changeYear(this.value)" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
           </select>
         </div>
-
-        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          <span>Cetak</span>
-        </button>
 
         <button id="loginBtn" onclick="openLoginModal()" class="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition">
           Log Masuk Admin
@@ -1252,6 +1247,9 @@
     function renderAll() {
       const yr = state.activeYear;
       const d = state.years[yr];
+      const num = value => Number.parseInt(String(value || "").replace(/\D/g, ""), 10) || 0;
+      d.stats.pelajar = (d.dataSchool?.classes || [])
+        .reduce((total, row) => total + num(row.bilPelajar), 0);
 
       // Year Selector
       const sel = document.getElementById("yearSelect");
