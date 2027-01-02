@@ -1406,18 +1406,17 @@
       const filtered = list.map((t, i) => ({ ...t, i })).filter(t =>
         !search || `${t.kategori || ""} ${t.perkara || ""} ${t.tarikh || ""}`.toLowerCase().includes(search)
       );
-      const schoolDay = t => t.perkara === "Hari Persekolahan";
+      const schoolDay = t => String(t.perkara || "").trim() === "Hari Persekolahan";
       const holiday = t => [
         "Cuti Penggal 1",
         "Cuti Pertengahan Tahun",
         "Cuti Penggal 2",
         "Cuti Akhir Persekolahan"
-      ].includes(t.perkara);
+      ].includes(String(t.perkara || "").trim());
       const publicHoliday = t =>
-        t.kategori === "Hari Kelepasan Am Persekutuan" ||
-        t.kategori === "Hari Kelepasan Am Negeri Kelantan" ||
-        t.kategori === "Cuti Persekutuan" ||
-        t.kategori === "Cuti Kelantan";
+        ["Hari Kelepasan Am Persekutuan", "Hari Kelepasan Am Negeri Kelantan",
+          "Cuti Persekutuan", "Cuti Kelantan"]
+          .includes(String(t.kategori || "").trim());
       document.getElementById("takwimTable").innerHTML = filtered.map(t => `
         <tr class="${publicHoliday(t) ? "takwim-public-holiday" : schoolDay(t) ? "takwim-school-day" : holiday(t) ? "takwim-holiday" : "hover:bg-slate-50"}">
           <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-navy-800">${escapeHtml(t.kategori)}</span></td>
