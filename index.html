@@ -55,6 +55,8 @@
     }
     .stat-card-cream { background-color: #fff8e7 !important; }
     .profile-card-green { background-color: #dcfce7 !important; }
+    .takwim-school-day { background-color: #fff9c4 !important; }
+    .takwim-school-break { background-color: #dcfce7 !important; }
 
     /* Kawalan Paparan Admin */
     .admin-only { display: none !important; }
@@ -848,7 +850,7 @@
       if (user) {
         window.firebaseCloudReady = window.firebaseLoadCloudState()
           .then(() => {
-            showCloudStatus("Data Firestore dimuatkan.", "success");
+            showCloudStatus("Data dimuatkan.", "success");
           })
           .catch(error => {
             showCloudStatus("Data Firestore tidak dapat dimuatkan.", "error");
@@ -1401,7 +1403,7 @@
         !search || `${t.kategori || ""} ${t.perkara || ""} ${t.tarikh || ""}`.toLowerCase().includes(search)
       );
       document.getElementById("takwimTable").innerHTML = filtered.map(t => `
-        <tr class="hover:bg-slate-50">
+        <tr class="hover:bg-slate-50 ${t.perkara === "Hari Persekolahan" ? "takwim-school-day" : ["Cuti Penggal 1", "Cuti Pertengahan Tahun", "Cuti Penggal 2", "Cuti Akhir Persekolahan"].includes(t.perkara) ? "takwim-school-break" : ""}">
           <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-navy-800">${escapeHtml(t.kategori)}</span></td>
           <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(t.perkara)}</td>
           <td class="px-3 py-2.5 text-slate-600">${escapeHtml(t.tarikh)}</td>
